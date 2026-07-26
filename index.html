@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GTSKB — Geologic Time Scale Knowledge Base</title>
 <script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="multilang_data.js"></script>
 <style>
 :root {
   --bg: #0a0e14;
@@ -360,158 +361,71 @@ footer a { color: var(--accent); text-decoration: none; }
 }
 .kg-info-bar strong { color: var(--text-bright); }
 
-/* === Language Section === */
-.lang-flag { font-size: 20px; margin-right: 6px; vertical-align: middle; }
-.lang-selector {
-  display: flex; align-items: center; gap: 12px; padding: 16px 20px;
-  border-bottom: 1px solid var(--border); flex-wrap: wrap;
-}
-.lang-selector label { font-size: 13px; color: var(--text-dim); font-weight: 600; }
-.lang-selector select {
-  background: var(--bg-elevated); color: var(--text-bright); border: 1px solid var(--border);
-  border-radius: 6px; padding: 8px 12px; font-size: 14px; font-family: var(--font);
-  min-width: 180px;
-}
-.lang-compare-btn {
-  background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(68,147,248,0.3);
-  border-radius: 6px; padding: 8px 16px; font-size: 13px; cursor: pointer; font-weight: 600;
-  font-family: var(--font); transition: background 0.2s;
-}
-.lang-compare-btn:hover { background: rgba(68,147,248,0.2); }
-.lang-compare-btn.active { background: var(--accent); color: #fff; }
-.lang-stats {
-  display: flex; gap: 24px; padding: 12px 20px; flex-wrap: wrap;
-  border-bottom: 1px solid var(--border);
-}
-.lang-stat { font-size: 13px; color: var(--text-dim); }
-.lang-stat strong { color: var(--text-bright); }
-.lang-viz-wrap { position: relative; min-height: 400px; }
-#lang-sunburst { cursor: pointer; }
-#lang-sunburst text { fill: var(--text-bright); font-size: 11px; font-family: var(--font); pointer-events: none; text-anchor: middle; }
-#lang-sunburst .arc { stroke: var(--bg-card); stroke-width: 1.5; transition: opacity 0.2s; }
-#lang-sunburst .arc:hover { opacity: 0.8; }
-.lang-table-wrap { max-height: 600px; overflow-y: auto; padding: 0 20px 20px; }
-.lang-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.lang-table-wrap thead { position: sticky; top: 0; z-index: 5; }
-.lang-table-wrap th {
-  background: var(--bg-elevated); color: var(--text-dim); padding: 10px 14px;
-  text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase;
-  letter-spacing: 0.5px; border-bottom: 2px solid var(--border);
-}
-.lang-table-wrap td {
-  padding: 8px 14px; border-bottom: 1px solid var(--border); color: var(--text);
-}
-.lang-table-wrap tr:hover td { background: rgba(68,147,248,0.05); }
-.lang-table-wrap .lang-name-local { color: var(--accent); font-weight: 600; font-size: 14px; }
-.lang-table-wrap .lang-name-en { color: var(--text-dim); font-size: 11px; }
-.lang-table-wrap .lang-age { font-family: var(--mono); font-size: 12px; color: var(--text); }
-.lang-table-wrap .lang-level-tag {
-  display: inline-block; padding: 2px 8px; border-radius: 10px;
-  font-size: 10px; font-weight: 700; text-transform: uppercase;
-}
-.lang-level-eon { background: rgba(212,0,0,0.15); color: #ff6b6b; }
-.lang-level-era { background: rgba(253,141,60,0.15); color: #fd8d3c; }
-.lang-level-period { background: rgba(49,163,84,0.15); color: #31a354; }
-.lang-level-epoch { background: rgba(0,139,188,0.15); color: #028bb8; }
-.lang-level-age { background: rgba(117,107,177,0.15); color: #756bb1; }
-.lang-level-eonothem { background: rgba(212,0,0,0.15); color: #ff6b6b; }
-.lang-compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; }
-.lang-compare-table { max-height: 600px; overflow-y: auto; }
-.lang-compare-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.lang-compare-table th {
-  background: var(--bg-elevated); color: var(--accent); padding: 8px 12px;
-  text-align: left; font-weight: 600; border-bottom: 2px solid var(--border);
-  position: sticky; top: 0; z-index: 5;
-}
-.lang-compare-table td {
-  padding: 6px 12px; border-bottom: 1px solid var(--border); color: var(--text);
-}
-.lang-compare-table tr:hover td { background: rgba(68,147,248,0.05); }
-.lang-view-tabs { display: flex; gap: 0; padding: 0 20px; border-bottom: 1px solid var(--border); }
-.lang-view-tab {
-  padding: 10px 20px; font-size: 13px; font-weight: 600; color: var(--text-dim);
-  cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s;
-  font-family: var(--font); background: none; border-top: none; border-left: none; border-right: none;
-}
-.lang-view-tab:hover { color: var(--text-bright); }
-.lang-view-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-.lang-sunburst-legend { display: flex; gap: 16px; padding: 12px 20px; flex-wrap: wrap; }
-.lang-sunburst-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
-.lang-sunburst-legend-dot { width: 12px; height: 12px; border-radius: 3px; }
-#lang-tooltip {
-  position: absolute; pointer-events: none; opacity: 0;
-  background: var(--bg-elevated); border: 1px solid var(--border);
-  border-radius: 6px; padding: 10px 14px; font-size: 12px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 50;
-  max-width: 280px; transition: opacity 0.15s;
-}
-#lang-tooltip.visible { opacity: 1; }
-#lang-tooltip .tt-name { font-weight: 700; color: var(--text-bright); font-size: 14px; }
+/* === Multilingual Comparison Section === */
+.ml-stats-bar { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+.ml-stat-pill { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; text-align: center; min-width: 100px; }
+.ml-stat-pill .num { font-size: 22px; font-weight: 700; color: var(--accent); }
+.ml-stat-pill .lbl { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
 
-/* language info bar */
-.lang-info-bar {
-  padding: 8px 20px; font-size: 12px; color: var(--text-dim);
-  border-bottom: 1px solid var(--border);
-}
-.lang-info-bar strong { color: var(--accent); }
+.ml-view-toggle { display: flex; justify-content: center; gap: 0; margin-bottom: 20px; }
+.ml-view-toggle button { padding: 8px 20px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-dim); cursor: pointer; font-size: 13px; transition: all 0.2s; font-family: var(--font); }
+.ml-view-toggle button:first-child { border-radius: 8px 0 0 8px; }
+.ml-view-toggle button:last-child { border-radius: 0 8px 8px 0; }
+.ml-view-toggle button.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+.ml-view-toggle button:hover:not(.active) { color: var(--text-bright); }
 
-/* ===== Chinese Version Comparison ===== */
-.cn-compare-wrap { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
-.cn-compare-title { font-size: 18px; font-weight: 700; color: var(--text-bright); margin-bottom: 6px; }
-.cn-compare-subtitle { font-size: 13px; color: var(--text-dim); margin-bottom: 16px; }
+.ml-lang-bar { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+.ml-lang-bar .ml-bar-title { font-size: 13px; font-weight: 600; color: var(--text-dim); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+.ml-quick-actions { display: flex; gap: 8px; }
+.ml-quick-btn { font-size: 11px; padding: 2px 10px; border-radius: 4px; border: 1px solid var(--border); background: transparent; color: var(--text-dim); cursor: pointer; font-family: var(--font); }
+.ml-quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ml-lang-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ml-lang-chip { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-dim); transition: all 0.15s; user-select: none; }
+.ml-lang-chip:hover { border-color: var(--accent); }
+.ml-lang-chip.selected { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+.ml-lang-chip .flag { font-size: 16px; }
+.ml-lang-chip .count { font-size: 10px; color: var(--text-dim); margin-left: 2px; }
 
-.cn-version-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-.cn-version-stat {
-  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px;
-  padding: 12px 16px; text-align: center; min-width: 130px; flex: 1;
-}
-.cn-version-stat .cn-vs-year { font-size: 13px; color: var(--text-dim); margin-bottom: 4px; }
-.cn-version-stat .cn-vs-count { font-size: 22px; font-weight: 700; color: var(--accent); }
-.cn-version-stat .cn-vs-label { font-size: 11px; color: var(--text-dim); }
-.cn-version-stat.cn-vs-latest { border-color: var(--accent); background: rgba(99,179,237,0.08); }
+.ml-search-row { display: flex; gap: 12px; margin-bottom: 16px; align-items: center; }
+.ml-search-row input { flex: 1; padding: 10px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 13px; outline: none; font-family: var(--font); }
+.ml-search-row input:focus { border-color: var(--accent); }
+.ml-search-row input::placeholder { color: var(--text-dim); }
+.ml-search-row .ml-result-count { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
 
-.cn-compare-toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
-.cn-compare-toolbar select {
-  background: var(--bg-card); color: var(--text-bright); border: 1px solid var(--border);
-  border-radius: 6px; padding: 6px 12px; font-size: 13px; font-family: var(--font); cursor: pointer;
-}
-.cn-compare-toolbar label { font-size: 13px; color: var(--text-dim); }
-.cn-toggle-diff-only {
-  background: var(--bg-elevated); color: var(--text-dim); border: 1px solid var(--border);
-  border-radius: 6px; padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: var(--font);
-}
-.cn-toggle-diff-only.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.ml-table-wrap { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; overflow-y: auto; max-height: 65vh; }
+.ml-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ml-table-wrap thead { position: sticky; top: 0; z-index: 10; }
+.ml-table-wrap th { background: var(--bg-card); padding: 12px 14px; text-align: left; font-weight: 600; color: var(--text-dim); border-bottom: 1px solid var(--border); white-space: nowrap; position: sticky; top: 0; }
+.ml-table-wrap th:first-child { position: sticky; left: 0; z-index: 11; background: var(--bg-card); min-width: 160px; }
+.ml-table-wrap th.ml-lang-col { font-size: 11px; text-align: center; min-width: 130px; }
+.ml-table-wrap td { padding: 9px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.ml-table-wrap td:first-child { position: sticky; left: 0; z-index: 5; background: var(--bg-elevated); font-weight: 500; color: var(--text-bright); }
+.ml-table-wrap td.ml-lang-cell { text-align: center; color: var(--text); }
+.ml-table-wrap td.ml-lang-cell.missing { color: var(--text-dim); font-style: italic; }
+.ml-table-wrap tr:hover td { background: var(--accent-dim); }
+.ml-table-wrap tr:hover td:first-child { background: var(--accent-dim); }
+.ml-table-wrap tr:nth-child(even) td { background: rgba(99,179,237,0.03); }
+.ml-table-wrap tr:nth-child(even) td:first-child { background: rgba(99,179,237,0.03); }
+.ml-table-wrap tr:hover:nth-child(even) td { background: var(--accent-dim); }
+.ml-table-wrap tr:hover:nth-child(even) td:first-child { background: var(--accent-dim); }
 
-.cn-compare-table-wrap { overflow-x: auto; max-height: 65vh; overflow-y: auto; }
-.cn-compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.cn-compare-table thead { position: sticky; top: 0; z-index: 2; }
-.cn-compare-table th {
-  background: var(--bg-card); color: var(--text-dim); font-weight: 600; padding: 10px 12px;
-  text-align: left; border-bottom: 2px solid var(--border); white-space: nowrap;
-}
-.cn-compare-table th.col-english { color: var(--text-bright); min-width: 140px; }
-.cn-compare-table th.col-ref { color: var(--accent); }
-.cn-compare-table td {
-  padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle;
-}
-.cn-compare-table tr:hover { background: rgba(99,179,237,0.05); }
-.cn-compare-table tr.row-diff { background: rgba(237,137,54,0.06); }
-.cn-compare-table tr.row-diff:hover { background: rgba(237,137,54,0.10); }
-.cn-compare-table td.cell-diff {
-  color: #ed8936; font-weight: 600; position: relative;
-}
-.cn-compare-table td.cell-same { color: var(--text-dim); }
-.cn-compare-table td.cell-missing { color: var(--text-dim); font-style: italic; }
-.cn-compare-table td.cell-ref { color: var(--accent); font-weight: 600; }
+.ml-card-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.ml-card-grid.active { display: grid; }
+.ml-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.ml-card .ml-card-id { font-size: 10px; color: var(--text-dim); margin-bottom: 4px; }
+.ml-card .ml-card-en { font-size: 16px; font-weight: 600; color: var(--text-bright); margin-bottom: 8px; }
+.ml-card .ml-lang-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.ml-card .ml-lang-tag { font-size: 11px; padding: 3px 8px; border-radius: 4px; background: var(--bg-card); border: 1px solid var(--border); }
+.ml-card .ml-lang-tag .ml-lang-code { color: var(--text-dim); font-size: 9px; margin-right: 3px; }
+.ml-card .ml-lang-tag .ml-lang-val { color: var(--text); }
 
-.cn-diff-badge {
-  display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px;
-  background: rgba(237,137,54,0.18); color: #ed8936; margin-left: 6px; font-weight: 600;
-}
+.ml-single-selector { display: none; justify-content: center; gap: 12px; margin-bottom: 20px; align-items: center; }
+.ml-single-selector.active { display: flex; }
+.ml-single-selector select { padding: 8px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 13px; outline: none; font-family: var(--font); }
+.ml-single-selector select:focus { border-color: var(--accent); }
 
-.cn-key-table-wrap { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
-.cn-key-table-title { font-size: 16px; font-weight: 700; color: var(--text-bright); margin-bottom: 4px; }
-.cn-key-table-subtitle { font-size: 12px; color: var(--text-dim); margin-bottom: 12px; }
+.ml-empty { text-align: center; padding: 40px; color: var(--text-dim); }
+.ml-empty .emoji { font-size: 48px; margin-bottom: 12px; }
 
 </style>
 <script>
@@ -832,122 +746,53 @@ pred = clf.predict(test_feat)   # → version assignments for 2,479 test records
 
 <section class="section" id="languages">
   <h2 class="section-title" data-i18n="section.lang">🌐 Multilingual Geologic Time Scale</h2>
-  <p class="section-subtitle" data-i18n="section.lang.sub">ICS 2024/12 International Chronostratigraphic Chart in 6 languages — compare and explore terminology across Chinese, Japanese, Korean, French, Spanish and English</p>
+  <p class="section-subtitle" data-i18n="section.lang.sub">ICS 2024/12 International Chronostratigraphic Chart in 26 languages — search and compare geological time scale terminology across languages</p>
   <div class="card">
-    <div class="lang-selector">
-      <label data-i18n="lang.select">Select Language:</label>
-      <select id="lang-select" onchange="onLangChange()">
-        <option value="en"><span class="lang-flag">🇬🇧</span> English</option>
-        <option value="zh">🇨🇳 中文 (Chinese)</option>
-        <option value="ja">🇯🇵 日本語 (Japanese)</option>
-        <option value="ko">🇰🇷 한국어 (Korean)</option>
-        <option value="fr">🇫🇷 Français (French)</option>
-        <option value="es">🇪🇸 Español (Spanish)</option>
-      </select>
-      <button class="lang-compare-btn" id="lang-compare-btn" onclick="toggleLangCompare()" data-i18n="lang.compare">📊 Compare Two Languages</button>
-      <select id="lang-compare-select" style="display:none;background:var(--bg-elevated);color:var(--text-bright);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:14px;font-family:var(--font);min-width:180px;" onchange="onLangChange()">
-        <option value="zh">🇨🇳 中文 (Chinese)</option>
-        <option value="ja">🇯🇵 日本語 (Japanese)</option>
-        <option value="ko">🇰🇷 한국어 (Korean)</option>
-        <option value="fr">🇫🇷 Français (French)</option>
-        <option value="es">🇪🇸 Español (Spanish)</option>
-      </select>
+    <div class="ml-stats-bar" id="mlStatsBar"></div>
+
+    <div class="ml-view-toggle">
+      <button id="mlBtnTable" onclick="mlSetMode('table')" class="active">📋 Comparison Table</button>
+      <button id="mlBtnSingle" onclick="mlSetMode('single')">🌐 Single Language</button>
+      <button id="mlBtnCard" onclick="mlSetMode('card')">🃏 Card View</button>
     </div>
-    <div class="lang-stats" id="lang-stats">
-      <div class="lang-stat"><strong id="lang-ages-count">0</strong> <span data-i18n="lang.ages">Ages</span></div>
-      <div class="lang-stat"><strong id="lang-epochs-count">0</strong> <span data-i18n="lang.epochs">Epochs</span></div>
-      <div class="lang-stat"><strong id="lang-periods-count">0</strong> <span data-i18n="lang.periods">Periods</span></div>
-      <div class="lang-stat"><strong id="lang-eras-count">0</strong> <span data-i18n="lang.eras">Eras</span></div>
-      <div class="lang-stat"><strong id="lang-eons-count">0</strong> <span data-i18n="lang.eons">Eons</span></div>
-      <div class="lang-stat" id="lang-total-stat"><strong id="lang-total-count">0</strong> <span data-i18n="lang.total">Total Units</span></div>
+
+    <div class="ml-single-selector" id="mlSingleSelector">
+      <span style="color:var(--text-dim);font-size:13px;">Select Language:</span>
+      <select id="mlSingleSelect" onchange="mlRenderView()"></select>
     </div>
-    <div class="lang-view-tabs">
-      <button class="lang-view-tab active" id="tab-sunburst" onclick="switchLangView('sunburst')" data-i18n="lang.tab.sunburst">☀️ Sunburst Chart</button>
-      <button class="lang-view-tab" id="tab-table" onclick="switchLangView('table')" data-i18n="lang.tab.table">📋 Hierarchical Table</button>
-      <button class="lang-view-tab" id="tab-compare" onclick="switchLangView('compare')" style="display:none;" data-i18n="lang.tab.compare">📊 Comparison View</button>
-    </div>
-    <div id="lang-sunburst-container" class="lang-viz-wrap" style="position:relative;">
-      <div class="lang-sunburst-legend">
-        <div class="lang-sunburst-legend-item"><span class="lang-sunburst-legend-dot" style="background:#d40000;"></span> Phanerozoic</div>
-        <div class="lang-sunburst-legend-item"><span class="lang-sunburst-legend-dot" style="background:#fd8d3c;"></span> Proterozoic</div>
-        <div class="lang-sunburst-legend-item"><span class="lang-sunburst-legend-dot" style="background:#f0b800;"></span> Archean</div>
-        <div class="lang-sunburst-legend-item"><span class="lang-sunburst-legend-dot" style="background:#999;"></span> Hadean</div>
+
+    <div class="ml-lang-bar">
+      <div class="ml-bar-title">
+        <span>Select Languages to Compare</span>
+        <div class="ml-quick-actions">
+          <button class="ml-quick-btn" onclick="mlSelectTop(8)">Top 8</button>
+          <button class="ml-quick-btn" onclick="mlSelectTop(12)">Top 12</button>
+          <button class="ml-quick-btn" onclick="mlSelectAll()">All</button>
+          <button class="ml-quick-btn" onclick="mlDeselectAll()">Clear</button>
+        </div>
       </div>
-      <svg id="lang-sunburst" width="960" height="700"></svg>
-      <div id="lang-tooltip"></div>
+      <div class="ml-lang-chips" id="mlLangChips"></div>
     </div>
-    <div id="lang-table-container" class="lang-table-wrap" style="display:none;">
-      <table>
-        <thead><tr>
-          <th style="width:40px;">#</th>
-          <th data-i18n="lang.th.local">Local Name</th>
-          <th data-i18n="lang.th.english">English Name</th>
-          <th data-i18n="lang.th.level">Level</th>
-          <th data-i18n="lang.th.start">Start (Ma)</th>
-          <th data-i18n="lang.th.end">End (Ma)</th>
-          <th data-i18n="lang.th.duration">Duration (Ma)</th>
-        </tr></thead>
-        <tbody id="lang-table-body"></tbody>
+
+    <div class="ml-search-row">
+      <input type="text" id="mlSearchInput" placeholder="Search geological time scale names (English / Chinese / Japanese / Korean / French...)" oninput="mlRenderView()">
+      <span class="ml-result-count" id="mlResultCount"></span>
+    </div>
+
+    <div class="ml-table-wrap" id="mlTableView">
+      <table id="mlDataTable">
+        <thead id="mlTableHead"></thead>
+        <tbody id="mlTableBody"></tbody>
       </table>
     </div>
-    <div id="lang-compare-container" style="display:none;">
-      <div class="lang-compare-grid">
-        <div class="lang-compare-table">
-          <table>
-            <thead><tr><th id="lang-compare-header-left">English</th></tr></thead>
-            <tbody id="lang-compare-body-left"></tbody>
-          </table>
-        </div>
-        <div class="lang-compare-table">
-          <table>
-            <thead><tr><th id="lang-compare-header-right">Compare</th></tr></thead>
-            <tbody id="lang-compare-body-right"></tbody>
-          </table>
-        </div>
-      </div>
+
+    <div class="ml-card-grid" id="mlCardView"></div>
+    <div class="ml-empty" id="mlEmptyState" style="display:none;">
+      <div class="emoji">🔍</div>
+      <p>No matching geological time units</p>
     </div>
   </div>
 </section>
-
-
-  <div class="cn-compare-wrap" id="cn-compare-section">
-    <h3 class="cn-compare-title">🇨🇳 中文译名版本对比 · Chinese Translation Version Comparison</h3>
-    <p class="cn-compare-subtitle">同一英文地质年代名称在五个中文参考来源中的翻译差异 — 展示中国地质学界术语的演变历程（1993-2013）</p>
-
-    <div class="cn-version-stats" id="cn-version-stats">
-      <!-- filled by JS -->
-    </div>
-
-    <div class="cn-compare-toolbar">
-      <label>对比基准 (Reference):</label>
-      <select id="cn-ref-version" onchange="renderChineseVersionCompare()">
-        <option value="v2013">国际年代地层表 (2013) — 最新</option>
-        <option value="v2011">中国地层表 (2011)</option>
-        <option value="v2003">戎嘉余等 (2003)</option>
-        <option value="v2000">金玉玕等 (2000)</option>
-        <option value="v1993">地质学名词 (1993) — 最早</option>
-      </select>
-      <label>对比版本:</label>
-      <select id="cn-compare-version" onchange="renderChineseVersionCompare()" multiple size="1" style="height:auto;min-width:220px;">
-        <!-- filled by JS -->
-      </select>
-      <button class="cn-toggle-diff-only active" id="cn-diff-toggle" onclick="toggleDiffOnly()">🔍 仅显示差异</button>
-      <span style="font-size:12px;color:var(--text-dim);margin-left:auto;" id="cn-row-count"></span>
-    </div>
-
-    <div class="cn-compare-table-wrap" id="cn-compare-table-wrap">
-      <table class="cn-compare-table" id="cn-compare-table">
-        <thead id="cn-compare-thead"></thead>
-        <tbody id="cn-compare-tbody"></tbody>
-      </table>
-    </div>
-
-    <div class="cn-key-table-wrap">
-      <div class="cn-key-table-title">🔑 关键差异术语 · Key Divergent Terms</div>
-      <div class="cn-key-table-subtitle">五个版本中翻译差异最显著的地质年代名称（至少有2个来源与2013标准不同）</div>
-      <div id="cn-key-table"></div>
-    </div>
-  </div>
 
 
 <footer id="about">
@@ -1871,460 +1716,209 @@ window.toggleValidation = function() {
   })();
 })();
 
-var MULTILANG_DATA = {"name_en": "Earth History", "children": [{"name_en": "Phanerozoic", "name_local": {"zh": "显生宇", "ja": "顕生累界", "ko": "현생누대", "fr": "Phanérozoïque", "es": "Fanerozoico"}, "children": [{"name_en": "Cenozoic", "name_local": {"zh": "新生界", "ja": "新生界", "ko": "신생대", "fr": "Cénozoïque", "es": "Cenozoico"}, "children": [{"name_en": "Quaternary", "name_local": {"zh": "第四系", "ja": "第四系", "ko": "제4기", "fr": "Quaternaire", "es": "Cuaternario"}, "children": [{"name_en": "Holocene", "name_local": {"zh": "全新统", "ja": "完新統", "ko": "홀로세", "fr": "Holocène", "es": "Holoceno"}, "children": [{"name_en": "Meghalayan", "name_local": {"zh": "梅加拉亚阶", "ja": "メガラヤン", "ko": "메갈라야절", "fr": "Meghalayen", "es": "Megalayense"}, "start_ma": 0, "end_ma": 0.0042, "level": "Age"}, {"name_en": "Northgrippian", "name_local": {"zh": "诺斯格瑞比阶", "ja": "ノースグリッピアン", "ko": "노스그립절", "fr": "Northgrippien", "es": "Norgripiense"}, "start_ma": 0.0042, "end_ma": 0.0082, "level": "Age"}, {"name_en": "Greenlandian", "name_local": {"zh": "格陵兰阶", "ja": "グリーンランディアン", "ko": "그린란드절", "fr": "Groenlandien", "es": "Groenlandiense"}, "start_ma": 0.0082, "end_ma": 0.0117, "level": "Age"}], "level": "Epoch"}, {"name_en": "Pleistocene", "name_local": {"zh": "更新统", "ja": "更新統", "ko": "플라이스토세", "fr": "Pléistocène", "es": "Pleistoceno"}, "children": [{"name_en": "Upper Pleistocene", "name_local": {"zh": "上更新统", "ja": "上部更新統", "ko": "상부 플라이스토세", "fr": "Pléistocène supérieur", "es": "Pleistoceno Superior"}, "level": "Epoch"}, {"name_en": "Chibanian", "name_local": {"zh": "千叶阶", "ja": "チバニアン", "ko": "치바절", "fr": "Chibanien", "es": "Chibaniense"}, "start_ma": 0.129, "end_ma": 0.774, "level": "Age"}, {"name_en": "Calabrian", "name_local": {"zh": "卡拉布里雅阶", "ja": "カラブリアン", "ko": "칼라브리아절", "fr": "Calabrien", "es": "Calabriense"}, "start_ma": 0.774, "end_ma": 1.8, "level": "Age"}, {"name_en": "Gelasian", "name_local": {"zh": "杰拉阶", "ja": "ジェラシアン", "ko": "젤라절", "fr": "Gélasien", "es": "Gelasiense"}, "start_ma": 1.8, "end_ma": 2.58, "level": "Age"}], "level": "Epoch"}], "level": "Period"}, {"name_en": "Neogene", "name_local": {"zh": "新近系", "ja": "新第三系", "ko": "신제3기", "fr": "Néogène", "es": "Neógeno"}, "children": [{"name_en": "Pliocene", "name_local": {"zh": "上新统", "ja": "鮮新統", "ko": "플라이오세", "fr": "Pliocène", "es": "Plioceno"}, "children": [{"name_en": "Piacenzian", "name_local": {"zh": "皮亚琴察阶", "ja": "ピアセンジアン", "ko": "피아첸차절", "fr": "Plaisancien", "es": "Piacenziense"}, "start_ma": 2.58, "end_ma": 3.6, "level": "Age"}, {"name_en": "Zanclean", "name_local": {"zh": "赞克勒阶", "ja": "ザンクリアン", "ko": "장클레절", "fr": "Zancléen", "es": "Zancliense"}, "start_ma": 3.6, "end_ma": 5.333, "level": "Age"}], "level": "Epoch"}, {"name_en": "Miocene", "name_local": {"zh": "中新统", "ja": "中新統", "ko": "마이오세", "fr": "Miocène", "es": "Mioceno"}, "children": [{"name_en": "Messinian", "name_local": {"zh": "墨西拿阶", "ja": "メッシニアン", "ko": "메시나절", "fr": "Messinien", "es": "Messiniense"}, "start_ma": 5.333, "end_ma": 7.246, "level": "Age"}, {"name_en": "Tortonian", "name_local": {"zh": "托尔托纳阶", "ja": "トートニアン", "ko": "토르토나절", "fr": "Tortonien", "es": "Tortoniense"}, "start_ma": 7.246, "end_ma": 11.63, "level": "Age"}, {"name_en": "Serravallian", "name_local": {"zh": "塞拉瓦莱阶", "ja": "サーラバリアン", "ko": "세라발레절", "fr": "Serravallien", "es": "Serravalliense"}, "start_ma": 11.63, "end_ma": 13.82, "level": "Age"}, {"name_en": "Langhian", "name_local": {"zh": "兰盖阶", "ja": "ランギアン", "ko": "랑게절", "fr": "Langhien", "es": "Langhiense"}, "start_ma": 13.82, "end_ma": 15.98, "level": "Age"}, {"name_en": "Burdigalian", "name_local": {"zh": "波尔多阶", "ja": "バーディガリアン", "ko": "부르디갈레절", "fr": "Burdigalien", "es": "Burdigaliense"}, "start_ma": 15.98, "end_ma": 20.45, "level": "Age"}, {"name_en": "Aquitanian", "name_local": {"zh": "阿基坦阶", "ja": "アキタニアン", "ko": "아키텐절", "fr": "Aquitanien", "es": "Aquitaniense"}, "start_ma": 20.45, "end_ma": 23.03, "level": "Age"}], "level": "Epoch"}], "level": "Period"}, {"name_en": "Paleogene", "name_local": {"zh": "古近系", "ja": "古第三系", "ko": "고제3기", "fr": "Paléogène", "es": "Paleógeno"}, "children": [{"name_en": "Oligocene", "name_local": {"zh": "渐新统", "ja": "漸新統", "ko": "올리고세", "fr": "Oligocène", "es": "Oligoceno"}, "children": [{"name_en": "Chattian", "name_local": {"zh": "夏特阶", "ja": "チャッティアン", "ko": "샤트절", "fr": "Chattien", "es": "Chattiense"}, "start_ma": 23.04, "end_ma": 27.3, "level": "Age"}, {"name_en": "Rupelian", "name_local": {"zh": "吕珀尔阶", "ja": "ルペリアン", "ko": "뤼펠절", "fr": "Rupélien", "es": "Rupeliense"}, "start_ma": 27.3, "end_ma": 33.9, "level": "Age"}], "level": "Epoch"}, {"name_en": "Eocene", "name_local": {"zh": "始新统", "ja": "始新統", "ko": "에오세", "fr": "Éocène", "es": "Eoceno"}, "children": [{"name_en": "Priabonian", "name_local": {"zh": "普利亚本阶", "ja": "プリアボニアン", "ko": "프리아보네절", "fr": "Priabonien", "es": "Priaboniense"}, "start_ma": 33.9, "end_ma": 37.71, "level": "Age"}, {"name_en": "Bartonian", "name_local": {"zh": "巴顿阶", "ja": "バートニアン", "ko": "바르토네절", "fr": "Bartonien", "es": "Bartoniense"}, "start_ma": 37.71, "end_ma": 41.03, "level": "Age"}, {"name_en": "Lutetian", "name_local": {"zh": "卢泰特阶", "ja": "ルテシアン", "ko": "뤼테세절", "fr": "Lutétien", "es": "Luteciense"}, "start_ma": 41.03, "end_ma": 48.07, "level": "Age"}, {"name_en": "Ypresian", "name_local": {"zh": "伊普里斯阶", "ja": "イプレシアン", "ko": "이프르절", "fr": "Yprésien", "es": "Ypresiense"}, "start_ma": 48.07, "end_ma": 56.0, "level": "Age"}], "level": "Epoch"}, {"name_en": "Paleocene", "name_local": {"zh": "古新统", "ja": "暁新統", "ko": "팔레오세", "fr": "Paléocène", "es": "Paleoceno"}, "children": [{"name_en": "Thanetian", "name_local": {"zh": "坦尼特阶", "ja": "サネティアン", "ko": "타네트절", "fr": "Thanétien", "es": "Thanetiense"}, "start_ma": 56.0, "end_ma": 59.24, "level": "Age"}, {"name_en": "Selandian", "name_local": {"zh": "塞兰特阶", "ja": "セランディアン", "ko": "셀란드절", "fr": "Sélandien", "es": "Selandiense"}, "start_ma": 59.24, "end_ma": 61.66, "level": "Age"}, {"name_en": "Danian", "name_local": {"zh": "丹麦阶", "ja": "ダニアン", "ko": "다니아절", "fr": "Danien", "es": "Daniense"}, "start_ma": 61.66, "end_ma": 66.0, "level": "Age"}], "level": "Epoch"}], "level": "Period"}], "level": "Era"}, {"name_en": "Mesozoic", "name_local": {"zh": "中生界", "ja": "中生界", "ko": "중생대", "fr": "Mésozoïque", "es": "Mesozoico"}, "children": [{"name_en": "Cretaceous", "name_local": {"zh": "白垩系", "ja": "白亜系", "ko": "백악기", "fr": "Crétacé", "es": "Cretácico"}, "children": [{"name_en": "Upper Cretaceous", "name_local": {"zh": "上白垩统", "ja": "上部白亜系", "ko": "후기 백악세", "fr": "Crétacé supérieur", "es": "Cretácico Superior"}, "children": [{"name_en": "Maastrichtian", "name_local": {"zh": "马斯特里赫特阶", "ja": "マーストリヒチアン", "ko": "마스트리흐트절", "fr": "Maastrichtien", "es": "Maastrichtiense"}, "start_ma": 66.0, "end_ma": 72.2, "level": "Age"}, {"name_en": "Campanian", "name_local": {"zh": "坎潘阶", "ja": "カンパニアン", "ko": "캄파니아절", "fr": "Campanien", "es": "Campaniense"}, "start_ma": 72.2, "end_ma": 83.6, "level": "Age"}, {"name_en": "Santonian", "name_local": {"zh": "圣通阶", "ja": "サントニアン", "ko": "산토니아절", "fr": "Santonien", "es": "Santoniense"}, "start_ma": 83.6, "end_ma": 85.7, "level": "Age"}, {"name_en": "Coniacian", "name_local": {"zh": "康尼亚克阶", "ja": "コニアシアン", "ko": "코니아시어절", "fr": "Coniacien", "es": "Coniaciense"}, "start_ma": 85.7, "end_ma": 89.8, "level": "Age"}, {"name_en": "Turonian", "name_local": {"zh": "土伦阶", "ja": "チューロニアン", "ko": "투로니아절", "fr": "Turonien", "es": "Turoniense"}, "start_ma": 89.8, "end_ma": 93.9, "level": "Age"}, {"name_en": "Cenomanian", "name_local": {"zh": "塞诺曼阶", "ja": "セノマニアン", "ko": "세노마니아절", "fr": "Cénomanien", "es": "Cenomaniense"}, "start_ma": 93.9, "end_ma": 100.5, "level": "Age"}], "level": "Epoch"}, {"name_en": "Lower Cretaceous", "name_local": {"zh": "下白垩统", "ja": "下部白亜系", "ko": "전기 백악세", "fr": "Crétacé inférieur", "es": "Cretácico Inferior"}, "children": [{"name_en": "Albian", "name_local": {"zh": "阿尔布阶", "ja": "アルビアン", "ko": "알비아절", "fr": "Albien", "es": "Albiense"}, "start_ma": 100.5, "end_ma": 113.2, "level": "Age"}, {"name_en": "Aptian", "name_local": {"zh": "阿普特阶", "ja": "アプチアン", "ko": "아프티아절", "fr": "Aptien", "es": "Aptiense"}, "start_ma": 113.2, "end_ma": 121.4, "level": "Age"}, {"name_en": "Barremian", "name_local": {"zh": "巴雷姆阶", "ja": "バレミアン", "ko": "바렘절", "fr": "Barrémien", "es": "Barremiense"}, "start_ma": 121.4, "end_ma": 125.77, "level": "Age"}, {"name_en": "Hauterivian", "name_local": {"zh": "欧特里夫阶", "ja": "オーテリビアン", "ko": "오트리브절", "fr": "Hauterivien", "es": "Hauteriviense"}, "start_ma": 125.77, "end_ma": 132.6, "level": "Age"}, {"name_en": "Valanginian", "name_local": {"zh": "瓦兰今阶", "ja": "バランジニアン", "ko": "발랑쟁절", "fr": "Valanginien", "es": "Valanginiense"}, "start_ma": 132.6, "end_ma": 137.05, "level": "Age"}, {"name_en": "Berriasian", "name_local": {"zh": "贝里阿斯阶", "ja": "ベリアシアン", "ko": "베리아스절", "fr": "Berriasien", "es": "Berriasiense"}, "start_ma": 137.05, "end_ma": 143.1, "level": "Age"}], "level": "Epoch"}], "level": "Period"}, {"name_en": "Jurassic", "name_local": {"zh": "侏罗系", "ja": "ジュラ系", "ko": "쥐라기", "fr": "Jurassique", "es": "Jurásico"}, "children": [{"name_en": "Upper Jurassic", "name_local": {"zh": "上侏罗统", "ja": "上部ジュラ系", "ko": "후기 쥐라세", "fr": "Jurassique supérieur", "es": "Jurásico Superior"}, "children": [{"name_en": "Tithonian", "name_local": {"zh": "提塘阶", "ja": "チトニアン", "ko": "티토니아절", "fr": "Tithonien", "es": "Titoniense"}, "start_ma": 143.1, "end_ma": 149.2, "level": "Age"}, {"name_en": "Kimmeridgian", "name_local": {"zh": "钦莫利阶", "ja": "キンメリッジアン", "ko": "킴메리지절", "fr": "Kimméridgien", "es": "Kimmeridgiense"}, "start_ma": 149.2, "end_ma": 154.8, "level": "Age"}, {"name_en": "Oxfordian", "name_local": {"zh": "牛津阶", "ja": "オックスフォーディアン", "ko": "옥스퍼드절", "fr": "Oxfordien", "es": "Oxfordiense"}, "start_ma": 154.8, "end_ma": 161.5, "level": "Age"}], "level": "Epoch"}, {"name_en": "Middle Jurassic", "name_local": {"zh": "中侏罗统", "ja": "中部ジュラ系", "ko": "중기 쥐라세", "fr": "Jurassique moyen", "es": "Jurásico Medio"}, "children": [{"name_en": "Callovian", "name_local": {"zh": "卡洛夫阶", "ja": "カロビアン", "ko": "칼로비아절", "fr": "Callovien", "es": "Calloviense"}, "start_ma": 161.5, "end_ma": 165.3, "level": "Age"}, {"name_en": "Bathonian", "name_local": {"zh": "巴通阶", "ja": "バトニアン", "ko": "바토니아절", "fr": "Bathonien", "es": "Bathoniense"}, "start_ma": 165.3, "end_ma": 168.2, "level": "Age"}, {"name_en": "Bajocian", "name_local": {"zh": "巴柔阶", "ja": "バジョシアン", "ko": "바조시어절", "fr": "Bajocien", "es": "Bajociense"}, "start_ma": 168.2, "end_ma": 170.9, "level": "Age"}, {"name_en": "Aalenian", "name_local": {"zh": "阿林阶", "ja": "アーレニアン", "ko": "알레니아절", "fr": "Aalénien", "es": "Aaleniense"}, "start_ma": 170.9, "end_ma": 174.7, "level": "Age"}], "level": "Epoch"}, {"name_en": "Lower Jurassic", "name_local": {"zh": "下侏罗统", "ja": "下部ジュラ系", "ko": "전기 쥐라세", "fr": "Jurassique inférieur", "es": "Jurásico Inferior"}, "children": [{"name_en": "Toarcian", "name_local": {"zh": "托阿尔阶", "ja": "トアルシアン", "ko": "토아르시어절", "fr": "Toarcien", "es": "Toarciense"}, "start_ma": 174.7, "end_ma": 184.2, "level": "Age"}, {"name_en": "Pliensbachian", "name_local": {"zh": "普林斯巴阶", "ja": "プリンスバキアン", "ko": "플리엔스바흐절", "fr": "Pliensbachien", "es": "Pliensbachiense"}, "start_ma": 184.2, "end_ma": 192.9, "level": "Age"}, {"name_en": "Sinemurian", "name_local": {"zh": "辛涅缪尔阶", "ja": "シネムリアン", "ko": "시네무리어절", "fr": "Sinémurien", "es": "Sinemuriense"}, "start_ma": 192.9, "end_ma": 199.5, "level": "Age"}, {"name_en": "Hettangian", "name_local": {"zh": "赫塘阶", "ja": "ヘッタンジアン", "ko": "헤탄지아절", "fr": "Hettangien", "es": "Hettangiense"}, "start_ma": 199.5, "end_ma": 201.4, "level": "Age"}], "level": "Epoch"}], "level": "Period"}, {"name_en": "Triassic", "name_local": {"zh": "三叠系", "ja": "三畳系", "ko": "트라이아스기", "fr": "Trias", "es": "Triásico"}, "children": [{"name_en": "Upper Triassic", "name_local": {"zh": "上三叠统", "ja": "上部三畳系", "ko": "후기 트라이아스세", "fr": "Trias supérieur", "es": "Triásico Superior"}, "children": [{"name_en": "Rhaetian", "name_local": {"zh": "瑞替阶", "ja": "レーティアン", "ko": "레티아절", "fr": "Rhétien", "es": "Rhaetiense"}, "start_ma": 201.4, "end_ma": 205.7, "level": "Age"}, {"name_en": "Norian", "name_local": {"zh": "诺利阶", "ja": "ノーリアン", "ko": "노리안절", "fr": "Norien", "es": "Noriense"}, "start_ma": 205.7, "end_ma": 227.3, "level": "Age"}, {"name_en": "Carnian", "name_local": {"zh": "卡尼阶", "ja": "カーニアン", "ko": "카르니아절", "fr": "Carnien", "es": "Carniense"}, "start_ma": 227.3, "end_ma": 237, "level": "Age"}], "level": "Epoch"}, {"name_en": "Middle Triassic", "name_local": {"zh": "中三叠统", "ja": "中部三畳系", "ko": "중기 트라이아스세", "fr": "Trias moyen", "es": "Triásico Medio"}, "children": [{"name_en": "Ladinian", "name_local": {"zh": "拉丁阶", "ja": "ラディニアン", "ko": "라디니아절", "fr": "Ladinien", "es": "Ladiniense"}, "start_ma": 237, "end_ma": 241.464, "level": "Age"}, {"name_en": "Anisian", "name_local": {"zh": "安尼阶", "ja": "アニシアン", "ko": "아니시아절", "fr": "Anisien", "es": "Anisiense"}, "start_ma": 241.464, "end_ma": 246.7, "level": "Age"}], "level": "Epoch"}, {"name_en": "Lower Triassic", "name_local": {"zh": "下三叠统", "ja": "下部三畳系", "ko": "전기 트라이아스세", "fr": "Trias inférieur", "es": "Triásico Inferior"}, "children": [{"name_en": "Olenekian", "name_local": {"zh": "奥伦尼克阶", "ja": "オレネキアン", "ko": "올레네크절", "fr": "Olenekien", "es": "Olenekiense"}, "start_ma": 246.7, "end_ma": 249.9, "level": "Age"}, {"name_en": "Induan", "name_local": {"zh": "印度阶", "ja": "インドゥアン", "ko": "인두스절", "fr": "Indusien", "es": "Induense"}, "start_ma": 249.9, "end_ma": 251.902, "level": "Age"}], "level": "Epoch"}], "level": "Period"}], "level": "Era"}, {"name_en": "Paleozoic", "name_local": {"zh": "古生界", "ja": "古生界", "ko": "고생대", "fr": "Paléozoïque", "es": "Paleozoico"}, "children": [{"name_en": "Permian", "name_local": {"zh": "二叠系", "ja": "ペルム系", "ko": "페름기", "fr": "Permien", "es": "Pérmico"}, "children": [{"name_en": "Lopingian", "name_local": {"zh": "乐平统", "ja": "ローピンジアン", "ko": "러핑세", "fr": "Lopingien", "es": "Lopingiense"}, "children": [{"name_en": "Changhsingian", "name_local": {"zh": "长兴阶", "ja": "チャンシンジアン", "ko": "창싱절", "fr": "Changhsingien", "es": "Changhsingiense"}, "start_ma": 251.902, "end_ma": 254.14, "level": "Age"}, {"name_en": "Wuchiapingian", "name_local": {"zh": "吴家坪阶", "ja": "ウーチャーピンジアン", "ko": "우자핑절", "fr": "Wuchiapingien", "es": "Wuchiapingiense"}, "start_ma": 254.14, "end_ma": 259.51, "level": "Age"}], "level": "Epoch"}, {"name_en": "Guadalupian", "name_local": {"zh": "瓜德鲁普统", "ja": "グアダルピアン", "ko": "과달루페세", "fr": "Guadalupien", "es": "Guadalupiense"}, "children": [{"name_en": "Capitanian", "name_local": {"zh": "卡匹敦阶", "ja": "キャピタニアン", "ko": "카피타니아절", "fr": "Capitanien", "es": "Capitaniense"}, "start_ma": 259.51, "end_ma": 264.28, "level": "Age"}, {"name_en": "Wordian", "name_local": {"zh": "沃德阶", "ja": "ウォーディアン", "ko": "워디아절", "fr": "Wordien", "es": "Wordiense"}, "start_ma": 264.28, "end_ma": 266.9, "level": "Age"}, {"name_en": "Roadian", "name_local": {"zh": "罗德阶", "ja": "ローディアン", "ko": "로디아절", "fr": "Roadien", "es": "Roadiense"}, "start_ma": 266.9, "end_ma": 274.4, "level": "Age"}], "level": "Epoch"}, {"name_en": "Cisuralian", "name_local": {"zh": "乌拉尔统", "ja": "シスウラリアン", "ko": "시스우랄세", "fr": "Cisuralien", "es": "Cisuraliense"}, "children": [{"name_en": "Kungurian", "name_local": {"zh": "空谷阶", "ja": "クングリアン", "ko": "쿤구리안절", "fr": "Kungurien", "es": "Kunguriense"}, "start_ma": 274.4, "end_ma": 283.3, "level": "Age"}, {"name_en": "Artinskian", "name_local": {"zh": "亚丁斯克阶", "ja": "アーティンスキアン", "ko": "아르틴스크절", "fr": "Artinskien", "es": "Artinskiense"}, "start_ma": 283.3, "end_ma": 290.1, "level": "Age"}, {"name_en": "Sakmarian", "name_local": {"zh": "萨克马尔阶", "ja": "サクマーリアン", "ko": "사크마리안절", "fr": "Sakmarien", "es": "Sakmariense"}, "start_ma": 290.1, "end_ma": 293.52, "level": "Age"}, {"name_en": "Asselian", "name_local": {"zh": "阿瑟尔阶", "ja": "アッセリアン", "ko": "아셀리안절", "fr": "Assélien", "es": "Asseliense"}, "start_ma": 293.52, "end_ma": 298.9, "level": "Age"}], "level": "Epoch"}], "level": "Period"}, {"name_en": "Carboniferous", "name_local": {"zh": "石炭系", "ja": "石炭系", "ko": "석탄기", "fr": "Carbonifère", "es": "Carbonífero"}, "children": [{"name_en": "Upper Pennsylvanian", "name_local": {"zh": "上宾夕法尼亚统", "ja": "上部ペンシルバニアン", "ko": "후기 펜실베이니아세", "fr": "Pennsylvanien supérieur", "es": "Pensilvánico Superior"}, "children": [{"name_en": "Gzhelian", "name_local": {"zh": "格舍尔阶", "ja": "グゼリアン", "ko": "그젤리안절", "fr": "Gzhélien", "es": "Gzheliense"}, "start_ma": 298.9, "end_ma": 303.7, "level": "Age"}, {"name_en": "Kasimovian", "name_local": {"zh": "卡西莫夫阶", "ja": "カシモビアン", "ko": "카시모비안절", "fr": "Kasimovien", "es": "Kasimoviense"}, "start_ma": 303.7, "end_ma": 307.0, "level": "Age"}], "level": "Epoch"}, {"name_en": "Middle Pennsylvanian", "name_local": {"zh": "中宾夕法尼亚统", "ja": "中部ペンシルバニアン", "ko": "중기 펜실베이니아세", "fr": "Pennsylvanien moyen", "es": "Pensilvánico Medio"}, "children": [{"name_en": "Moscovian", "name_local": {"zh": "莫斯科阶", "ja": "モスコビアン", "ko": "모스코비안절", "fr": "Moscovien", "es": "Moscoviense"}, "start_ma": 307.0, "end_ma": 315.2, "level": "Age"}], "level": "Epoch"}, {"name_en": "Lower Pennsylvanian", "name_local": {"zh": "下宾夕法尼亚统", "ja": "下部ペンシルバニアン", "ko": "전기 펜실베이니아세", "fr": "Pennsylvanien inférieur", "es": "Pensilvánico Inferior"}, "children": [{"name_en": "Bashkirian", "name_local": {"zh": "巴什基尔阶", "ja": "バシキリアン", "ko": "바시키리안절", "fr": "Bashkirien", "es": "Bashkiriense"}, "start_ma": 315.2, "end_ma": 323.4, "level": "Age"}], "level": "Epoch"}, {"name_en": "Upper Mississippian", "name_local": {"zh": "上密西西比统", "ja": "上部ミシシッピアン", "ko": "후기 미시시피세", "fr": "Mississippien supérieur", "es": "Misisípico Superior"}, "children": [{"name_en": "Serpukhovian", "name_local": {"zh": "谢尔普霍夫阶", "ja": "サープコビアン", "ko": "세르푸호비안절", "fr": "Serpoukhovien", "es": "Serpukhoviense"}, "start_ma": 323.4, "end_ma": 330.3, "level": "Age"}], "level": "Epoch"}, {"name_en": "Middle Mississippian", "name_local": {"zh": "中密西西比统", "ja": "中部ミシシッピアン", "ko": "중기 미시시피세", "fr": "Mississippien moyen", "es": "Misisípico Medio"}, "children": [{"name_en": "Visean", "name_local": {"zh": "维宪阶", "ja": "ビゼーアン", "ko": "비제앙절", "fr": "Viséen", "es": "Viseense"}, "start_ma": 330.3, "end_ma": 346.7, "level": "Age"}], "level": "Epoch"}, {"name_en": "Lower Mississippian", "name_local": {"zh": "下密西西比统", "ja": "下部ミシシッピアン", "ko": "전기 미시시피세", "fr": "Mississippien inférieur", "es": "Misisípico Inferior"}, "children": [{"name_en": "Tournaisian", "name_local": {"zh": "杜内阶", "ja": "トルネーシアン", "ko": "투르네지앙절", "fr": "Tournaisien", "es": "Tournaisiense"}, "start_ma": 346.7, "end_ma": 358.86, "level": "Age"}], "level": "Epoch"}], "level": "Period"}, {"name_en": "Devonian", "name_local": {"zh": "泥盆系", "ja": "デボン系", "ko": "데본기", "fr": "Dévonien", "es": "Devónico"}, "children": [{"name_en": "Upper Devonian", "name_local": {"zh": "上泥盆统", "ja": "上部デボン系", "ko": "후기 데본세", "fr": "Dévonien supérieur", "es": "Devónico Superior"}, "children": [{"name_en": "Famennian", "name_local": {"zh": "法门阶", "ja": "ファメニアン", "ko": "파멘니아절", "fr": "Famennien", "es": "Fameniense"}, "start_ma": 358.86, "end_ma": 372.15, "level": "Age"}, {"name_en": "Frasnian", "name_local": {"zh": "弗拉阶", "ja": "フラニアン", "ko": "프라스니아절", "fr": "Frasnien", "es": "Frasniense"}, "start_ma": 372.15, "end_ma": 382.31, "level": "Age"}], "level": "Epoch"}, {"name_en": "Middle Devonian", "name_local": {"zh": "中泥盆统", "ja": "中部デボン系", "ko": "중기 데본세", "fr": "Dévonien moyen", "es": "Devónico Medio"}, "children": [{"name_en": "Givetian", "name_local": {"zh": "吉维特阶", "ja": "ジベティアン", "ko": "지베티아절", "fr": "Givétien", "es": "Givetiense"}, "start_ma": 382.31, "end_ma": 387.95, "level": "Age"}, {"name_en": "Eifelian", "name_local": {"zh": "艾菲尔阶", "ja": "アイフェリアン", "ko": "에이펠리안절", "fr": "Eifélien", "es": "Eifeliense"}, "start_ma": 387.95, "end_ma": 393.47, "level": "Age"}], "level": "Epoch"}, {"name_en": "Lower Devonian", "name_local": {"zh": "下泥盆统", "ja": "下部デボン系", "ko": "전기 데본세", "fr": "Dévonien inférieur", "es": "Devónico Inferior"}, "children": [{"name_en": "Emsian", "name_local": {"zh": "埃姆斯阶", "ja": "エムシアン", "ko": "엠시아절", "fr": "Emsien", "es": "Emsiense"}, "start_ma": 393.47, "end_ma": 410.62, "level": "Age"}, {"name_en": "Pragian", "name_local": {"zh": "布拉格阶", "ja": "プラギアン", "ko": "프라기아절", "fr": "Praguien", "es": "Pragiense"}, "start_ma": 410.62, "end_ma": 413.02, "level": "Age"}, {"name_en": "Lochkovian", "name_local": {"zh": "洛赫考夫阶", "ja": "ロッコヴィアン", "ko": "로흐코비아절", "fr": "Lochkovien", "es": "Lochkoviense"}, "start_ma": 413.02, "end_ma": 419.62, "level": "Age"}], "level": "Epoch"}], "level": "Period"}, {"name_en": "Silurian", "name_local": {"zh": "志留系", "ja": "シルル系", "ko": "실루리아기", "fr": "Silurien", "es": "Silúrico"}, "children": [{"name_en": "Pridoli", "name_local": {"zh": "普里道利统", "ja": "プリドリ", "ko": "프리돌리세", "fr": "Pridoli", "es": "Prídoli"}, "children": [], "level": "Epoch"}, {"name_en": "Ludlow", "name_local": {"zh": "罗德洛统", "ja": "ラドロー", "ko": "러들로세", "fr": "Ludlow", "es": "Ludlow"}, "children": [{"name_en": "Ludfordian", "name_local": {"zh": "卢德福特阶", "ja": "ルドフォーディアン", "ko": "러드포드절", "fr": "Ludfordien", "es": "Ludfordiense"}, "start_ma": 422.7, "end_ma": 425.0, "level": "Age"}, {"name_en": "Gorstian", "name_local": {"zh": "高斯特阶", "ja": "ゴースティアン", "ko": "고르스트절", "fr": "Gorstien", "es": "Gorstiense"}, "start_ma": 425.0, "end_ma": 426.7, "level": "Age"}], "level": "Epoch"}, {"name_en": "Wenlock", "name_local": {"zh": "温洛克统", "ja": "ウェンロック", "ko": "웬록세", "fr": "Wenlock", "es": "Wenlock"}, "children": [{"name_en": "Homerian", "name_local": {"zh": "侯墨阶", "ja": "ホメリアン", "ko": "호메리안절", "fr": "Homérien", "es": "Homeriense"}, "start_ma": 426.7, "end_ma": 430.6, "level": "Age"}, {"name_en": "Sheinwoodian", "name_local": {"zh": "申伍德阶", "ja": "シェイウッディアン", "ko": "셰인우드절", "fr": "Sheinwoodien", "es": "Sheinwoodiense"}, "start_ma": 430.6, "end_ma": 432.9, "level": "Age"}], "level": "Epoch"}, {"name_en": "Llandovery", "name_local": {"zh": "兰多维列统", "ja": "ランドベリ", "ko": "란도베리세", "fr": "Llandovery", "es": "Llandovery"}, "children": [{"name_en": "Telychian", "name_local": {"zh": "特列奇阶", "ja": "テリチアン", "ko": "텔리치안절", "fr": "Télychien", "es": "Telychiense"}, "start_ma": 432.9, "end_ma": 438.6, "level": "Age"}, {"name_en": "Aeronian", "name_local": {"zh": "埃隆阶", "ja": "アエロニアン", "ko": "에로니안절", "fr": "Aéronien", "es": "Aeroniense"}, "start_ma": 438.6, "end_ma": 440.5, "level": "Age"}, {"name_en": "Rhuddanian", "name_local": {"zh": "鲁丹阶", "ja": "ラッダニアン", "ko": "러다니안절", "fr": "Rhuddanien", "es": "Rhuddaniense"}, "start_ma": 440.5, "end_ma": 443.1, "level": "Age"}], "level": "Epoch"}], "level": "Period"}, {"name_en": "Ordovician", "name_local": {"zh": "奥陶系", "ja": "オルドビス系", "ko": "오르도비스기", "fr": "Ordovicien", "es": "Ordovícico"}, "children": [{"name_en": "Upper Ordovician", "name_local": {"zh": "上奥陶统", "ja": "上部オルドビス系", "ko": "후기 오르도비스세", "fr": "Ordovicien supérieur", "es": "Ordovícico Superior"}, "children": [{"name_en": "Hirnantian", "name_local": {"zh": "赫南特阶", "ja": "ヒルナンシアン", "ko": "히르난티아절", "fr": "Hirnantien", "es": "Hirnantiense"}, "start_ma": 443.1, "end_ma": 445.2, "level": "Age"}, {"name_en": "Katian", "name_local": {"zh": "凯迪阶", "ja": "カティアン", "ko": "카티아절", "fr": "Katien", "es": "Katiense"}, "start_ma": 445.2, "end_ma": 452.8, "level": "Age"}, {"name_en": "Sandbian", "name_local": {"zh": "桑比阶", "ja": "サンドビアン", "ko": "산드비아절", "fr": "Sandbien", "es": "Sandbiense"}, "start_ma": 452.8, "end_ma": 458.2, "level": "Age"}], "level": "Epoch"}, {"name_en": "Middle Ordovician", "name_local": {"zh": "中奥陶统", "ja": "中部オルドビス系", "ko": "중기 오르도비스세", "fr": "Ordovicien moyen", "es": "Ordovícico Medio"}, "children": [{"name_en": "Darriwilian", "name_local": {"zh": "达瑞威尔阶", "ja": "ダリウィリアン", "ko": "다리윌리안절", "fr": "Darriwilien", "es": "Darriwiliense"}, "start_ma": 458.2, "end_ma": 469.4, "level": "Age"}, {"name_en": "Dapingian", "name_local": {"zh": "大坪阶", "ja": "ダーピンジアン", "ko": "다핑지안절", "fr": "Dapingien", "es": "Dapingiense"}, "start_ma": 469.4, "end_ma": 471.3, "level": "Age"}], "level": "Epoch"}, {"name_en": "Lower Ordovician", "name_local": {"zh": "下奥陶统", "ja": "下部オルドビス系", "ko": "전기 오르도비스세", "fr": "Ordovicien inférieur", "es": "Ordovícico Inferior"}, "children": [{"name_en": "Floian", "name_local": {"zh": "弗洛阶", "ja": "フロイアン", "ko": "플로이안절", "fr": "Floien", "es": "Floiense"}, "start_ma": 471.3, "end_ma": 477.1, "level": "Age"}, {"name_en": "Tremadocian", "name_local": {"zh": "特马豆克阶", "ja": "トレマドキアン", "ko": "트레마도크절", "fr": "Trémadocien", "es": "Tremadociense"}, "start_ma": 477.1, "end_ma": 486.85, "level": "Age"}], "level": "Epoch"}], "level": "Period"}, {"name_en": "Cambrian", "name_local": {"zh": "寒武系", "ja": "カンブリア系", "ko": "캄브리아기", "fr": "Cambrien", "es": "Cámbrico"}, "children": [{"name_en": "Furongian", "name_local": {"zh": "芙蓉统", "ja": "フロンギアン", "ko": "푸롱세", "fr": "Furongien", "es": "Furongiense"}, "children": [{"name_en": "Cambrian Stage 10", "name_local": {"zh": "寒武系第十阶", "ja": "カンブリア系第十階", "ko": "캄브리아기 제10절", "fr": "Cambrien Étage 10", "es": "Cámbrico Piso 10"}, "start_ma": 486.85, "end_ma": 491, "level": "Age"}, {"name_en": "Jiangshanian", "name_local": {"zh": "江山阶", "ja": "ジャンシャニアン", "ko": "장산절", "fr": "Jiangshanien", "es": "Jiangshaniense"}, "start_ma": 491, "end_ma": 494.2, "level": "Age"}, {"name_en": "Paibian", "name_local": {"zh": "排碧阶", "ja": "ペイビアン", "ko": "파이비안절", "fr": "Paibien", "es": "Paibiense"}, "start_ma": 494.2, "end_ma": 497.0, "level": "Age"}], "level": "Epoch"}, {"name_en": "Miaolingian", "name_local": {"zh": "苗岭统", "ja": "ミャオリンギアン", "ko": "먀오링세", "fr": "Miaolingien", "es": "Miaolingiense"}, "children": [{"name_en": "Guzhangian", "name_local": {"zh": "古丈阶", "ja": "ガズハンジアン", "ko": "구장절", "fr": "Guzhangien", "es": "Guzhangiense"}, "start_ma": 497.0, "end_ma": 500.5, "level": "Age"}, {"name_en": "Drumian", "name_local": {"zh": "鼓山阶", "ja": "ドラミアン", "ko": "드럼절", "fr": "Drumien", "es": "Drumiense"}, "start_ma": 500.5, "end_ma": 504.5, "level": "Age"}, {"name_en": "Wuliuan", "name_local": {"zh": "乌溜阶", "ja": "ウリューアン", "ko": "우류절", "fr": "Wuliuen", "es": "Wuliuense"}, "start_ma": 504.5, "end_ma": 506.5, "level": "Age"}], "level": "Epoch"}, {"name_en": "Cambrian Series 2", "name_local": {"zh": "寒武系第二统", "ja": "カンブリア系第二統", "ko": "캄브리아기 제2세", "fr": "Cambrien Série 2", "es": "Cámbrico Serie 2"}, "children": [{"name_en": "Cambrian Stage 4", "name_local": {"zh": "寒武系第四阶", "ja": "カンブリア系第四階", "ko": "캄브리아기 제4절", "fr": "Cambrien Étage 4", "es": "Cámbrico Piso 4"}, "start_ma": 506.5, "end_ma": 514.5, "level": "Age"}, {"name_en": "Cambrian Stage 3", "name_local": {"zh": "寒武系第三阶", "ja": "カンブリア系第三階", "ko": "캄브리아기 제3절", "fr": "Cambrien Étage 3", "es": "Cámbrico Piso 3"}, "start_ma": 514.5, "end_ma": 521, "level": "Age"}], "level": "Epoch"}, {"name_en": "Terreneuvian", "name_local": {"zh": "纽芬兰统", "ja": "テレニュービアン", "ko": "테레뉴브세", "fr": "Terreneuvien", "es": "Terreneuviense"}, "children": [{"name_en": "Cambrian Stage 2", "name_local": {"zh": "寒武系第二阶", "ja": "カンブリア系第二階", "ko": "캄브리아기 제2절", "fr": "Cambrien Étage 2", "es": "Cámbrico Piso 2"}, "start_ma": 521, "end_ma": 529, "level": "Age"}, {"name_en": "Fortunian", "name_local": {"zh": "幸运阶", "ja": "フォーチュニアン", "ko": "포르투니아절", "fr": "Fortunien", "es": "Fortuniense"}, "start_ma": 529, "end_ma": 538.8, "level": "Age"}], "level": "Epoch"}], "level": "Period"}], "level": "Era"}], "level": "Eon"}, {"name_en": "Precambrian", "name_local": {"zh": "前寒武纪", "ja": "先カンブリア時代", "ko": "선캄브리아시대", "fr": "Précambrien", "es": "Precámbrico"}, "children": [{"name_en": "Proterozoic", "name_local": {"zh": "元古宇", "ja": "原生累界", "ko": "원생누대", "fr": "Protérozoïque", "es": "Proterozoico"}, "children": [{"name_en": "Neoproterozoic", "name_local": {"zh": "新元古界", "ja": "新原生界", "ko": "신원생대", "fr": "Néoprotérozoïque", "es": "Neoproterozoico"}, "children": [{"name_en": "Ediacaran", "name_local": {"zh": "埃迪卡拉系", "ja": "エディアカラン", "ko": "에디아카라기", "fr": "Édiacarien", "es": "Ediacárico"}, "children": [], "level": "Period"}, {"name_en": "Cryogenian", "name_local": {"zh": "成冰系", "ja": "クライオジェニアン", "ko": "극저온기", "fr": "Cryogénien", "es": "Criogénico"}, "children": [], "level": "Period"}, {"name_en": "Tonian", "name_local": {"zh": "拉伸系", "ja": "トニアン", "ko": "통기", "fr": "Tonien", "es": "Tónico"}, "children": [], "level": "Period"}], "level": "Era"}, {"name_en": "Mesoproterozoic", "name_local": {"zh": "中元古界", "ja": "中原生界", "ko": "중원생대", "fr": "Mésoprotérozoïque", "es": "Mesoproterozoico"}, "children": [{"name_en": "Stenian", "name_local": {"zh": "狭带系", "ja": "ステニアン", "ko": "협대기", "fr": "Sténien", "es": "Esténico"}, "children": [], "level": "Period"}, {"name_en": "Ectasian", "name_local": {"zh": "延展系", "ja": "エクタシアン", "ko": "연장기", "fr": "Ectasien", "es": "Ectásico"}, "children": [], "level": "Period"}, {"name_en": "Calymmian", "name_local": {"zh": "盖层系", "ja": "カリミアン", "ko": "개층기", "fr": "Calymmien", "es": "Calímico"}, "children": [], "level": "Period"}], "level": "Era"}, {"name_en": "Paleoproterozoic", "name_local": {"zh": "古元古界", "ja": "古原生界", "ko": "고원생대", "fr": "Paléoprotérozoïque", "es": "Paleoproterozoico"}, "children": [{"name_en": "Statherian", "name_local": {"zh": "固结系", "ja": "スタテリアン", "ko": "고결기", "fr": "Stathérien", "es": "Estatérico"}, "children": [], "level": "Period"}, {"name_en": "Orosirian", "name_local": {"zh": "造山系", "ja": "オロシリアン", "ko": "조산기", "fr": "Orosirien", "es": "Orosírico"}, "children": [], "level": "Period"}, {"name_en": "Rhyacian", "name_local": {"zh": "层侵系", "ja": "リィアキアン", "ko": "층침기", "fr": "Rhyacien", "es": "Riácico"}, "children": [], "level": "Period"}, {"name_en": "Siderian", "name_local": {"zh": "成铁系", "ja": "シデリアン", "ko": "성철기", "fr": "Sidérien", "es": "Sidérico"}, "children": [], "level": "Period"}], "level": "Era"}], "level": "Eon"}, {"name_en": "Archean", "name_local": {"zh": "太古宇", "ja": "太古累界", "ko": "시생누대", "fr": "Archéen", "es": "Arcaico"}, "children": [{"name_en": "Neoarchean", "name_local": {"zh": "新太古界", "ja": "新太古界", "ko": "신시생대", "fr": "Néoarchéen", "es": "Neoarcaico"}, "children": [], "level": "Era"}, {"name_en": "Mesoarchean", "name_local": {"zh": "中太古界", "ja": "中太古界", "ko": "중시생대", "fr": "Mésoarchéen", "es": "Mesoarcaico"}, "children": [], "level": "Era"}, {"name_en": "Paleoarchean", "name_local": {"zh": "古太古界", "ja": "古太古界", "ko": "고시생대", "fr": "Paléoarchéen", "es": "Paleoarcaico"}, "children": [], "level": "Era"}, {"name_en": "Eoarchean", "name_local": {"zh": "始太古界", "ja": "原太古界", "ko": "초시생대", "fr": "Éoarchéen", "es": "Eoarcaico"}, "children": [], "level": "Era"}], "level": "Eon"}, {"name_en": "Hadean", "name_local": {"zh": "冥古宇", "ja": "冥王界", "ko": "명왕누대", "fr": "Hadéen", "es": "Hádico"}, "children": [], "level": "Eon"}], "level": "Supereon"}]};
+// ====== MULTILINGUAL COMPARISON (26 languages, 201 units) ======
+// Data loaded from multilang_data.js: MULTILANG_FLAT_DATA, ML_LANGUAGES, ML_LANG_NAMES, ML_LANG_FLAGS, ML_COVERAGE
 
-// Count statistics
-var MULTILANG_STATS = (function(){
-  var stats = {Age:0, Epoch:0, Period:0, Era:0, Eon:0, Supereon:0, total:0};
-  function count(node) {
-    if (node.level) { stats[node.level] = (stats[node.level]||0) + 1; stats.total++; }
-    (node.children||[]).forEach(count);
-  }
-  count(MULTILANG_DATA);
-  return stats;
-})();
-// ============ MULTILINGUAL GEOLOGICAL TIME SCALE ============
-// ICS 2024/12 data sourced from stratigraphy.org — 6 languages
+var ML_DATA = MULTILANG_FLAT_DATA || [];
+var ML_selectedLangs = new Set(['en', 'zh', 'ja', 'ko', 'fr', 'de', 'es', 'it']);
+var ML_mode = 'table';
 
-var _langCurrent = 'en';
-var _langCompare = 'zh';
-var _langComparing = false;
-var _langView = 'sunburst';
+function mlGetFlag(lang) { return ML_LANG_FLAGS[lang] || ''; }
+function mlGetLangName(lang) { return ML_LANG_NAMES[lang] || lang; }
 
-// Sunburst color scale
-var _eonColors = {
-  'Phanerozoic': '#d40000',
-  'Proterozoic': '#fd8d3c',
-  'Archean': '#f0b800',
-  'Hadean': '#999'
-};
-
-// Get color for a node by following its Eon ancestor
-function langNodeColor(d) {
-  var n = d;
-  while (n) {
-    if (_eonColors[n.data.name_en]) return _eonColors[n.data.name_en];
-    if (n.parent) n = n.parent;
-    else break;
-  }
-  return '#666';
+function mlRenderLangChips() {
+  var container = document.getElementById('mlLangChips');
+  if (!container) return;
+  container.innerHTML = ML_LANGUAGES.map(function(lang) {
+    var sel = ML_selectedLangs.has(lang);
+    return '<div class="ml-lang-chip ' + (sel ? 'selected' : '') + '" onclick="mlToggleLang(\'' + lang + '\')">' +
+      '<span class="flag">' + mlGetFlag(lang) + '</span>' +
+      '<span>' + mlGetLangName(lang) + '</span>' +
+      '<span class="count">' + (ML_COVERAGE[lang] || 0) + '/201</span>' +
+      '</div>';
+  }).join('');
 }
 
-// ===== Language Change Handler =====
-function onLangChange() {
-  _langCurrent = document.getElementById('lang-select').value;
-  if (_langComparing) {
-    _langCompare = document.getElementById('lang-compare-select').value;
-    updateCompareView();
+function mlToggleLang(lang) {
+  if (ML_selectedLangs.has(lang)) {
+    if (ML_selectedLangs.size <= 1 && ML_mode === 'table') return;
+    ML_selectedLangs.delete(lang);
   } else {
-    if (_langView === 'sunburst') drawLangSunburst();
-    else if (_langView === 'table') buildLangTable();
+    ML_selectedLangs.add(lang);
   }
-  updateLangStats();
+  mlRenderLangChips();
+  mlRenderView();
 }
 
-function toggleLangCompare() {
-  _langComparing = !_langComparing;
-  var btn = document.getElementById('lang-compare-btn');
-  var cs = document.getElementById('lang-compare-select');
-  var tabCompare = document.getElementById('tab-compare');
-  if (_langComparing) {
-    btn.textContent = '🔙 Single Language';
-    btn.classList.add('active');
-    cs.style.display = 'inline-block';
-    tabCompare.style.display = 'inline-block';
-    switchLangView('compare');
-  } else {
-    btn.textContent = '📊 Compare Two Languages';
-    btn.classList.remove('active');
-    cs.style.display = 'none';
-    tabCompare.style.display = 'none';
-    switchLangView('sunburst');
-  }
+function mlSelectTop(n) {
+  ML_selectedLangs = new Set(ML_LANGUAGES.slice(0, n));
+  mlRenderLangChips();
+  mlRenderView();
 }
 
-function switchLangView(view) {
-  _langView = view;
-  document.querySelectorAll('.lang-view-tab').forEach(function(t) { t.classList.remove('active'); });
-  document.getElementById('tab-' + view).classList.add('active');
-  document.getElementById('lang-sunburst-container').style.display = view === 'sunburst' ? '' : 'none';
-  document.getElementById('lang-table-container').style.display = view === 'table' ? '' : 'none';
-  document.getElementById('lang-compare-container').style.display = view === 'compare' ? '' : 'none';
-
-  if (view === 'sunburst') drawLangSunburst();
-  else if (view === 'table') buildLangTable();
-  else if (view === 'compare') updateCompareView();
+function mlSelectAll() {
+  ML_selectedLangs = new Set(ML_LANGUAGES);
+  mlRenderLangChips();
+  mlRenderView();
 }
 
-// ===== Stats =====
-function updateLangStats() {
-  var s = MULTILANG_STATS;
-  document.getElementById('lang-ages-count').textContent = s.Age || 0;
-  document.getElementById('lang-epochs-count').textContent = s.Epoch || 0;
-  document.getElementById('lang-periods-count').textContent = s.Period || 0;
-  document.getElementById('lang-eras-count').textContent = s.Era || 0;
-  document.getElementById('lang-eons-count').textContent = (s.Eon || 0) + (s.Supereon || 0);
-  document.getElementById('lang-total-count').textContent = s.total;
+function mlDeselectAll() {
+  ML_selectedLangs = new Set();
+  mlRenderLangChips();
+  mlRenderView();
 }
 
-// ===== Sunburst Chart =====
-function drawLangSunburst() {
-  var svg = d3.select('#lang-sunburst');
-  svg.selectAll('*').remove();
-  var width = 960, height = 700, radius = Math.min(width, height) / 2 - 10;
+function mlSetMode(m) {
+  ML_mode = m;
+  var btnTable = document.getElementById('mlBtnTable');
+  var btnSingle = document.getElementById('mlBtnSingle');
+  var btnCard = document.getElementById('mlBtnCard');
+  if (btnTable) btnTable.classList.toggle('active', m === 'table');
+  if (btnSingle) btnSingle.classList.toggle('active', m === 'single');
+  if (btnCard) btnCard.classList.toggle('active', m === 'card');
 
-  var g = svg.append('g').attr('transform', 'translate(' + width / 2 + ',' + (height / 2 + 20) + ')');
+  var tv = document.getElementById('mlTableView');
+  var cv = document.getElementById('mlCardView');
+  var ss = document.getElementById('mlSingleSelector');
+  if (tv) tv.style.display = m === 'table' ? '' : 'none';
+  if (cv) cv.classList.toggle('active', m === 'card');
+  if (ss) ss.classList.toggle('active', m === 'single');
 
-  // Build hierarchy for D3 partition
-  var root = d3.hierarchy(MULTILANG_DATA)
-    .sum(function(d) {
-      if (d.start_ma !== undefined && d.end_ma !== undefined) return d.start_ma - d.end_ma;
-      return 0;
-    })
-    .sort(function(a, b) { return (b.value || 0) - (a.value || 0); });
-
-  var partition = d3.partition().size([2 * Math.PI, radius]);
-  partition(root);
-
-  var arc = d3.arc()
-    .startAngle(function(d) { return d.x0; })
-    .endAngle(function(d) { return d.x1; })
-    .innerRadius(function(d) { return d.y0; })
-    .outerRadius(function(d) { return d.y1; });
-
-  // Labels: only show if arc is wide enough
-  var labelThreshold = 0.05;
-
-  // Draw arcs
-  g.selectAll('path')
-    .data(root.descendants().filter(function(d) { return d.depth > 0; }))
-    .join('path')
-    .attr('class', 'arc')
-    .attr('d', arc)
-    .attr('fill', function(d) { return langNodeColor(d); })
-    .attr('fill-opacity', function(d) {
-      var depth = d.depth;
-      return 0.3 + depth * 0.12;
-    })
-    .attr('stroke', 'var(--bg-card)')
-    .attr('stroke-width', 1)
-    .on('mouseover', function(event, d) {
-      var localName = d.data.name_local && d.data.name_local[_langCurrent] ? d.data.name_local[_langCurrent] : d.data.name_en;
-      var en = d.data.name_en;
-      var level = d.data.level || '';
-      var tooltip = document.getElementById('lang-tooltip');
-      tooltip.innerHTML = '<div class="tt-name">' + localName + '</div>' +
-        '<div style="color:var(--text-dim);font-size:11px;">' + en + '</div>' +
-        '<div style="color:var(--accent);font-size:12px;margin-top:2px;">' + level + '</div>' +
-        (d.data.start_ma !== undefined ? '<div style="color:var(--text-dim);font-family:var(--mono);font-size:11px;">' + d.data.start_ma.toFixed(2) + ' – ' + d.data.end_ma.toFixed(2) + ' Ma</div>' : '');
-      tooltip.classList.add('visible');
-      tooltip.style.left = (event.pageX + 16) + 'px';
-      tooltip.style.top = (event.pageY - 40) + 'px';
-    })
-    .on('mousemove', function(event) {
-      var tooltip = document.getElementById('lang-tooltip');
-      tooltip.style.left = (event.pageX + 16) + 'px';
-      tooltip.style.top = (event.pageY - 40) + 'px';
-    })
-    .on('mouseout', function() {
-      document.getElementById('lang-tooltip').classList.remove('visible');
-    });
-
-  // Add text labels
-  g.selectAll('text')
-    .data(root.descendants().filter(function(d) { return d.depth > 0 && (d.x1 - d.x0) > labelThreshold; }))
-    .join('text')
-    .attr('transform', function(d) {
-      var angle = (d.x0 + d.x1) / 2 * 180 / Math.PI - 90;
-      var r = (d.y0 + d.y1) / 2;
-      return 'rotate(' + angle + ') translate(' + r + ',0) rotate(' + (angle > 90 && angle < 270 ? 180 : 0) + ')';
-    })
-    .attr('dy', '0.35em')
-    .text(function(d) {
-      var name = d.data.name_local && d.data.name_local[_langCurrent] ? d.data.name_local[_langCurrent] : d.data.name_en;
-      // Truncate if too long based on available arc
-      var arcLen = (d.x1 - d.x0) * (d.y0 + d.y1) / 2;
-      var maxChars = Math.floor(arcLen / 7);
-      if (maxChars < 2) return '';
-      if (name.length > maxChars) name = name.substring(0, maxChars - 1) + '…';
-      return name;
-    })
-    .style('font-size', function(d) {
-      return Math.max(9, Math.min(14, (d.x1 - d.x0) * 80)) + 'px';
-    })
-    .attr('fill', 'var(--text-bright)')
-    .attr('pointer-events', 'none')
-    .attr('text-anchor', 'middle');
-
-  // Center label
-  g.append('text')
-    .attr('text-anchor', 'middle')
-    .attr('dy', '0.35em')
-    .attr('fill', 'var(--text-dim)')
-    .style('font-size', '12px')
-    .text('ICS 2024/12');
-}
-
-// ===== Hierarchical Table =====
-function buildLangTable() {
-  var rows = [];
-  var idx = 0;
-  function walk(node, depth) {
-    if (node.name_en === 'Earth History') {
-      (node.children || []).forEach(function(c) { walk(c, 0); });
-      return;
+  if (m === 'single') {
+    var sel = document.getElementById('mlSingleSelect');
+    if (sel && !sel.options.length) {
+      sel.innerHTML = ML_LANGUAGES.map(function(l) {
+        return '<option value="' + l + '"' + (l === 'zh' ? ' selected' : '') + '>' + mlGetFlag(l) + ' ' + mlGetLangName(l) + '</option>';
+      }).join('');
     }
-    idx++;
-    var localName = node.name_local && node.name_local[_langCurrent] ? node.name_local[_langCurrent] : node.name_en;
-    var enName = node.name_en;
-    var level = node.level || '';
-    var start = node.start_ma !== undefined ? node.start_ma.toFixed(2) : (node.start_ma !== undefined ? String(node.start_ma) : '—');
-    var end = node.end_ma !== undefined ? node.end_ma.toFixed(2) : (node.end_ma !== undefined ? String(node.end_ma) : '—');
-    var duration = (node.start_ma !== undefined && node.end_ma !== undefined) ? (node.start_ma - node.end_ma).toFixed(2) : '—';
-    var levelCls = level.toLowerCase().replace(/[^a-z]/g, '-');
-    var levelMap = {'eon':'lang-level-eon','era':'lang-level-era','period':'lang-level-period','epoch':'lang-level-epoch','age':'lang-level-age','supereon':'lang-level-eon'};
-    var lc = levelMap[levelCls] || '';
-
-    var indent = '';
-    for (var i = 0; i < depth; i++) indent += '&nbsp;&nbsp;&nbsp;';
-
-    rows.push('<tr>' +
-      '<td style="color:var(--text-dim);font-size:11px;">' + idx + '</td>' +
-      '<td>' + indent + '<span class="lang-name-local">' + localName + '</span></td>' +
-      '<td><span class="lang-name-en">' + enName + '</span></td>' +
-      '<td><span class="lang-level-tag ' + lc + '">' + level + '</span></td>' +
-      '<td class="lang-age">' + start + '</td>' +
-      '<td class="lang-age">' + end + '</td>' +
-      '<td class="lang-age">' + duration + '</td>' +
-      '</tr>');
-
-    (node.children || []).forEach(function(c) { walk(c, depth + 1); });
   }
-  walk(MULTILANG_DATA, 0);
-  document.getElementById('lang-table-body').innerHTML = rows.join('');
+  mlRenderView();
 }
 
-// ===== Compare View =====
-function updateCompareView() {
-  var leftLang = _langCurrent;
-  var rightLang = _langCompare;
+function mlRenderView() {
+  if (ML_mode === 'table') mlRenderTable();
+  else if (ML_mode === 'single') mlRenderSingle();
+  else if (ML_mode === 'card') mlRenderCards();
+}
 
-  var langNames = {'en':'English','zh':'中文','ja':'日本語','ko':'한국어','fr':'Français','es':'Español'};
-  document.getElementById('lang-compare-header-left').textContent = langNames[leftLang] || leftLang;
-  document.getElementById('lang-compare-header-right').textContent = langNames[rightLang] || rightLang;
-
-  var leftRows = [], rightRows = [];
-  function walk(node) {
-    if (node.name_en === 'Earth History') {
-      (node.children || []).forEach(walk);
-      return;
+function mlGetFiltered() {
+  var input = document.getElementById('mlSearchInput');
+  var query = input ? (input.value || '').toLowerCase().trim() : '';
+  if (!query) return ML_DATA;
+  return ML_DATA.filter(function(c) {
+    for (var i = 0; i < ML_LANGUAGES.length; i++) {
+      var val = c.labels[ML_LANGUAGES[i]];
+      if (val && val.toLowerCase().indexOf(query) >= 0) return true;
     }
-    var localLeft = node.name_local && node.name_local[leftLang] ? node.name_local[leftLang] : node.name_en;
-    var localRight = node.name_local && node.name_local[rightLang] ? node.name_local[rightLang] : node.name_en;
-    var level = node.level || '';
-    var levelCls = level.toLowerCase().replace(/[^a-z]/g, '-');
-    var levelMap = {'eon':'lang-level-eon','era':'lang-level-era','period':'lang-level-period','epoch':'lang-level-epoch','age':'lang-level-age','supereon':'lang-level-eon'};
-    var lc = levelMap[levelCls] || '';
-
-    leftRows.push('<tr><td>' + localLeft + '</td></tr>');
-    rightRows.push('<tr><td>' + localRight + '</td></tr>');
-
-    (node.children || []).forEach(walk);
-  }
-  walk(MULTILANG_DATA);
-  document.getElementById('lang-compare-body-left').innerHTML = leftRows.join('');
-  document.getElementById('lang-compare-body-right').innerHTML = rightRows.join('');
-}
-
-// ===== Initialize =====
-(function initLang() {
-  updateLangStats();
-  drawLangSunburst();
-})();
-
-var CHINESE_VERSION_DATA = {"data": [{"english": "Calabrian", "v2003": "卡拉布里亚阶", "v2011": "卡拉布里雅阶", "v2013": "卡拉布里雅阶"}, {"english": "Gelasian", "v1993": "格拉斯阶", "v2000": "格拉斯阶", "v2003": "杰拉阶", "v2011": "格拉斯阶", "v2013": "杰拉阶"}, {"english": "Piacenzian", "v1993": "皮亚琴察阶", "v2000": "皮亚森兹阶", "v2003": "皮亚琴察阶", "v2011": "皮亚琴察阶", "v2013": "皮亚琴察阶"}, {"english": "Zanclenean", "v1993": "赞克尔阶", "v2000": "赞克尔阶", "v2003": "赞克尔阶", "v2011": "赞克尔阶", "v2013": "赞克勒阶"}, {"english": "Messinian", "v1993": "墨西拿阶", "v2000": "梅辛阶", "v2003": "墨西拿阶", "v2011": "墨西拿阶", "v2013": "墨西拿阶"}, {"english": "Tortonian", "v1993": "托尔托纳阶", "v2000": "托尔通阶", "v2003": "托尔托纳阶", "v2011": "托尔托纳阶", "v2013": "托尔托纳阶"}, {"english": "Serravallian", "v1993": "塞拉瓦勒阶", "v2000": "塞拉瓦儿阶", "v2003": "塞拉瓦莱阶", "v2011": "塞拉瓦勒阶", "v2013": "塞拉瓦莱阶"}, {"english": "Langhian", "v1993": "兰海阶", "v2000": "兰哥阶", "v2003": "兰盖阶", "v2011": "兰海阶", "v2013": "兰盖阶"}, {"english": "Burdigalian", "v1993": "布尔迪加尔阶", "v2000": "布尔迪加尔阶", "v2003": "波尔多阶", "v2011": "布尔迪加尔阶", "v2013": "波尔多阶"}, {"english": "Aquitanian", "v1993": "阿基坦阶", "v2000": "阿启坦阶", "v2003": "阿基坦阶", "v2011": "阿基坦阶", "v2013": "阿基坦阶"}, {"english": "Chattian", "v1993": "夏特阶", "v2000": "夏特阶", "v2003": "卡塞尔阶", "v2011": "夏特阶", "v2013": "夏特阶"}, {"english": "Rupelian", "v1993": "吕珀尔阶", "v2000": "鲁培尔阶", "v2003": "吕珀尔阶", "v2011": "吕珀尔阶", "v2013": "吕珀尔阶"}, {"english": "Priabonian", "v1993": "普利亚本阶", "v2000": "普利亚本阶", "v2003": "普利亚波纳阶", "v2011": "普利亚本阶", "v2013": "普利亚本阶"}, {"english": "Bartonian", "v1993": "巴顿阶", "v2000": "巴尔通阶", "v2003": "巴顿阶", "v2011": "巴顿阶", "v2013": "巴顿阶"}, {"english": "Lutetian", "v1993": "路特阶", "v2000": "鲁帝特阶", "v2003": "卢泰特阶", "v2011": "路特阶", "v2013": "卢泰特阶"}, {"english": "Ypresian", "v1993": "伊普尔阶", "v2000": "伊普里斯阶", "v2003": "伊普里斯阶", "v2011": "伊普尔阶", "v2013": "伊普里斯阶"}, {"english": "Thanetian", "v1993": "塔内特阶", "v2000": "坦尼特阶", "v2003": "珊奈特阶", "v2011": "塔内特阶", "v2013": "坦尼特阶"}, {"english": "Selandian", "v2000": "塞兰特阶", "v2003": "西兰阶", "v2011": "赛兰特阶", "v2013": "塞兰特阶"}, {"english": "Danian", "v1993": "丹尼阶", "v2000": "丹尼阶", "v2003": "丹麦阶", "v2011": "丹尼阶", "v2013": "丹麦阶"}, {"english": "Maastrichtian", "v1993": "马斯特里赫特阶", "v2000": "马斯特里赫特阶", "v2003": "马斯特里赫特阶", "v2011": "马斯特里赫特阶", "v2013": "马斯特里赫特阶"}, {"english": "Campanian", "v1993": "坎潘阶", "v2000": "坎潘阶", "v2003": "坎潘阶", "v2011": "坎潘阶", "v2013": "坎潘阶"}, {"english": "Santonian", "v1993": "桑顿阶", "v2000": "三冬阶", "v2003": "圣通阶", "v2011": "桑顿阶", "v2013": "圣通阶"}, {"english": "Coniacian", "v1993": "科尼亚克阶", "v2000": "康尼亚克阶", "v2003": "科尼亚克阶", "v2011": "科尼亚克阶", "v2013": "科尼亚克阶"}, {"english": "Turonian", "v1993": "土仑阶", "v2000": "土仑阶", "v2003": "土仑阶", "v2011": "土伦阶", "v2013": "土伦阶"}, {"english": "Cenomanian", "v1993": "塞诺曼阶", "v2000": "赛诺曼阶", "v2003": "赛诺曼阶", "v2011": "塞诺曼阶", "v2013": "塞诺曼阶"}, {"english": "Albian", "v1993": "阿尔必阶", "v2000": "阿尔布阶", "v2003": "阿尔布阶", "v2011": "阿尔必阶", "v2013": "阿尔布阶"}, {"english": "Aptian", "v1993": "阿普特阶", "v2000": "阿普特阶", "v2003": "阿普特阶", "v2011": "阿普特阶", "v2013": "阿普特阶"}, {"english": "Barremian", "v1993": "巴列姆阶", "v2000": "巴雷姆阶", "v2003": "巴雷姆阶", "v2011": "巴列姆阶", "v2013": "巴雷姆阶"}, {"english": "Hauterivian", "v1993": "欧特里沃阶", "v2000": "欧特里夫阶", "v2003": "欧特雷夫阶", "v2011": "欧特里沃阶", "v2013": "欧特里夫阶"}, {"english": "Valanginian", "v1993": "凡兰吟阶", "v2000": "凡兰吟阶", "v2003": "瓦兰吟阶", "v2011": "瓦兰吟阶", "v2013": "瓦兰吟阶"}, {"english": "Berriasian", "v1993": "贝里阿斯阶", "v2000": "贝利阿斯阶", "v2003": "贝利阿斯阶", "v2011": "贝里阿斯阶", "v2013": "贝里阿斯阶"}, {"english": "Tithonian", "v1993": "提塘阶", "v2000": "提塘阶", "v2003": "提通阶", "v2011": "提塘阶", "v2013": "提塘阶"}, {"english": "Kimmeridgian", "v1993": "基默里奇阶", "v2000": "基末利阶", "v2003": "钦莫利阶", "v2011": "基默里奇阶", "v2013": "钦莫利阶"}, {"english": "Oxfordian", "v1993": "牛津阶", "v2000": "牛津阶", "v2003": "牛津阶", "v2011": "牛津阶", "v2013": "牛津阶"}, {"english": "Callovian", "v1993": "卡洛维阶", "v2000": "卡路夫阶", "v2003": "卡路夫阶", "v2011": "卡洛维阶", "v2013": "卡洛夫阶"}, {"english": "Bathonian", "v1993": "巴通阶", "v2000": "巴通阶", "v2003": "巴通阶", "v2011": "巴通阶", "v2013": "巴通阶"}, {"english": "Bajocian", "v1993": "巴柔阶", "v2000": "巴柔阶", "v2003": "巴柔阶", "v2011": "巴柔阶", "v2013": "巴柔阶"}, {"english": "Aalenian", "v1993": "阿伦阶", "v2000": "阿林阶", "v2003": "阿连阶", "v2011": "阿伦阶", "v2013": "阿林阶"}, {"english": "Toarcian", "v1993": "图阿尔阶", "v2000": "土阿辛阶", "v2003": "托阿尔阶", "v2011": "图阿尔阶", "v2013": "托阿尔阶"}, {"english": "Pliensbachian", "v1993": "普林斯巴赫阶", "v2000": "普林斯巴阶", "v2003": "普林斯巴阶", "v2011": "普林斯巴赫阶", "v2013": "普林斯巴阶"}, {"english": "Sinemurian", "v1993": "西涅缪尔阶", "v2000": "辛涅缪尔阶", "v2003": "辛涅缪尔阶", "v2011": "西涅缪尔阶", "v2013": "辛涅缪尔阶"}, {"english": "Hettangian", "v1993": "埃唐日阶", "v2000": "赫塘阶", "v2003": "赫塘阶", "v2011": "赫唐阶", "v2013": "赫塘阶"}, {"english": "Rhaetian", "v1993": "瑞替阶", "v2000": "瑞替阶", "v2003": "瑞替阶", "v2011": "瑞替阶", "v2013": "瑞替阶"}, {"english": "Norian", "v1993": "诺利阶", "v2000": "诺利阶", "v2003": "诺利阶", "v2011": "诺利阶", "v2013": "诺利阶"}, {"english": "Carnian", "v1993": "卡尼阶", "v2000": "卡尼阶", "v2003": "卡尼阶", "v2011": "卡尼阶", "v2013": "卡尼阶"}, {"english": "Ladinian", "v1993": "拉丁阶", "v2000": "拉丁阶", "v2003": "拉丁阶", "v2011": "拉丁阶", "v2013": "拉丁阶"}, {"english": "Anisian", "v1993": "安尼阶", "v2000": "安尼阶", "v2003": "安尼阶", "v2011": "安尼阶", "v2013": "安尼阶"}, {"english": "Olenekian", "v1993": "奥列尼奥克阶", "v2000": "奥伦尼克阶", "v2003": "奥伦尼克阶", "v2011": "奥伦尼克阶", "v2013": "奥伦尼克阶"}, {"english": "Induan", "v1993": "印度阶", "v2000": "印度阶", "v2003": "印度阶", "v2011": "印度阶", "v2013": "印度阶"}, {"english": "Changhsingian", "v1993": "长兴阶", "v2000": "长兴阶", "v2003": "长兴阶", "v2011": "长兴阶", "v2013": "长兴阶"}, {"english": "Wuchiapingian", "v1993": "吴家坪阶", "v2000": "吴家坪阶", "v2003": "吴家坪阶", "v2011": "吴家坪阶", "v2013": "吴家坪阶"}, {"english": "Capitanian", "v2000": "卡匹敦阶", "v2003": "卡匹敦阶", "v2011": "卡匹敦阶", "v2013": "卡匹敦阶"}, {"english": "Wordian", "v2000": "沃德阶", "v2003": "沃德阶", "v2011": "沃德阶", "v2013": "沃德阶"}, {"english": "Roadian", "v2000": "罗德阶", "v2003": "罗德阶", "v2011": "罗德阶", "v2013": "罗德阶"}, {"english": "Kungurian", "v1993": "空谷阶", "v2000": "空谷阶", "v2003": "空谷阶", "v2011": "空谷阶", "v2013": "空谷阶"}, {"english": "Artinskian", "v1993": "亚丁斯克阶", "v2000": "亚丁斯克阶", "v2003": "亚丁斯克阶", "v2011": "亚丁斯克阶", "v2013": "亚丁斯克阶"}, {"english": "Sakmarian", "v1993": "萨克马尔阶", "v2000": "萨克马尔阶", "v2003": "萨克马尔阶", "v2011": "萨克马尔阶", "v2013": "萨克马尔阶"}, {"english": "Asselian", "v1993": "阿瑟尔阶", "v2000": "阿瑟尔阶", "v2003": "阿瑟尔阶", "v2011": "阿瑟尔阶", "v2013": "阿瑟尔阶"}, {"english": "Gzhelian", "v1993": "格舍尔阶", "v2000": "格舍尔阶", "v2003": "哲尔阶", "v2011": "格舍尔阶", "v2013": "格舍尔阶"}, {"english": "Kasimovian", "v1993": "卡西莫夫阶", "v2000": "卡西莫夫阶", "v2003": "卡西莫夫阶", "v2011": "卡西莫夫阶", "v2013": "卡西莫夫阶"}, {"english": "Moscovian", "v1993": "莫斯科阶", "v2000": "莫斯科阶", "v2003": "莫斯科阶", "v2011": "莫斯科阶", "v2013": "莫斯科阶"}, {"english": "Bashkirian", "v1993": "巴什基尔阶", "v2000": "巴什基尔阶", "v2003": "巴什基尔阶", "v2011": "巴什基尔阶", "v2013": "巴什基尔阶"}, {"english": "Serpukhovian", "v2000": "谢尔普霍夫阶", "v2003": "谢尔普霍夫阶", "v2011": "谢尔普霍夫阶", "v2013": "谢尔普霍夫阶"}, {"english": "Visean", "v1993": "维宪阶", "v2000": "维宪阶", "v2003": "维宪阶", "v2011": "维宪阶", "v2013": "维宪阶"}, {"english": "Tournaisian", "v1993": "杜内阶", "v2000": "杜内阶", "v2003": "杜内阶", "v2011": "杜内阶", "v2013": "杜内阶"}, {"english": "Famennian", "v1993": "法门阶", "v2000": "法门阶", "v2003": "法门阶", "v2011": "法门阶", "v2013": "法门阶"}, {"english": "Frasian", "v1993": "弗拉斯阶", "v2000": "弗拉阶", "v2003": "弗拉阶", "v2011": "弗拉阶", "v2013": "弗拉阶"}, {"english": "Givetian", "v1993": "吉维阶", "v2000": "吉维特阶", "v2003": "吉维特阶", "v2011": "吉维特阶", "v2013": "吉维阶"}, {"english": "Eifelian", "v1993": "艾费尔阶", "v2000": "艾菲尔阶", "v2003": "艾菲尔阶", "v2011": "艾菲尔阶", "v2013": "艾菲尔阶"}, {"english": "Emsian", "v1993": "埃姆斯阶", "v2000": "埃姆斯阶", "v2003": "埃姆斯阶", "v2011": "埃姆斯阶", "v2013": "埃姆斯阶"}, {"english": "Pragian", "v1993": "布拉格阶", "v2000": "布拉格阶", "v2003": "布拉格阶", "v2011": "布拉格阶", "v2013": "布拉格阶"}, {"english": "Lochkovian", "v1993": "洛赫科夫", "v2000": "洛霍考夫阶", "v2003": "洛赫考夫阶", "v2011": "洛赫科夫", "v2013": "洛赫考夫阶"}, {"english": "Ludfordian", "v2000": "卢德福特阶", "v2003": "卢德福德阶", "v2011": "卢德福德阶", "v2013": "卢德福特阶"}, {"english": "Gorstian", "v2000": "戈斯特阶", "v2003": "高斯特阶", "v2011": "高斯特阶", "v2013": "高斯特阶"}, {"english": "Homerian", "v2000": "候默阶", "v2003": "侯墨阶", "v2011": "侯默阶", "v2013": "侯墨阶"}, {"english": "Sheinwoodian", "v2000": "申伍德阶", "v2003": "申伍德阶", "v2011": "申伍德阶", "v2013": "申伍德阶"}, {"english": "Telechian", "v2000": "特列奇阶", "v2003": "特列奇阶", "v2011": "特列奇阶", "v2013": "特列奇阶"}, {"english": "Aeron", "v2000": "埃隆阶", "v2003": "埃隆阶", "v2011": "埃隆阶", "v2013": "埃隆阶"}, {"english": "Rhuddanian", "v2000": "鲁丹阶", "v2003": "鲁丹阶", "v2011": "鲁丹阶", "v2013": "鲁丹阶"}, {"english": "Hirnantian", "v2000": "（赫南特阶）", "v2011": "赫南特阶", "v2013": "赫南特阶"}, {"english": "Katian", "v2011": "凯迪阶", "v2013": "凯迪阶"}, {"english": "Sandbian", "v2011": "桑比阶", "v2013": "桑比阶"}, {"english": "Darriwilian", "v2000": "（达瑞威尔阶）", "v2011": "达瑞威尔阶", "v2013": "达瑞威尔阶"}, {"english": "Dapingian", "v2011": "大坪阶", "v2013": "大坪阶"}, {"english": "Floian", "v2011": "弗洛阶", "v2013": "弗洛阶"}, {"english": "Tremadocian", "v1993": "特里马道克阶", "v2000": "特马豆克阶", "v2003": "特马豆克阶", "v2011": "特马豆克阶", "v2013": "特马豆克阶"}, {"english": "Jiangshanian", "v2011": "江山阶", "v2013": "江山阶"}, {"english": "Paibian", "v2000": "（排碧阶）", "v2011": "排碧阶", "v2013": "排碧阶"}, {"english": "Guzhangian", "v2011": "古丈阶", "v2013": "古丈阶"}, {"english": "Drumin", "v2011": "鼓山阶", "v2013": "鼓山阶"}, {"english": "Fortunian", "v2011": "幸运阶", "v2013": "幸运阶"}], "diff_counts": {"v1993": {"diff": 51, "total": 91}, "v2000": {"diff": 38, "total": 91}, "v2003": {"diff": 27, "total": 91}, "v2011": {"diff": 25, "total": 91}}, "diff_rows": 65, "total_rows": 91, "versions": ["v1993", "v2000", "v2003", "v2011", "v2013"], "version_labels": {"v1993": "地质学名词(1993)", "v2000": "金玉玕等(2000)", "v2003": "戎嘉余等(2003)", "v2011": "中国地层表(2011)", "v2013": "国际年代地层表(2013)"}};
-
-
-// ====== Chinese Version Comparison ======
-(function() {
-  if (!CHINESE_VERSION_DATA) return;
-
-  var data = CHINESE_VERSION_DATA.data;
-  var versionLabels = CHINESE_VERSION_DATA.version_labels;
-  var allVersions = CHINESE_VERSION_DATA.versions;
-
-  // Init compare version select
-  var cmpSel = document.getElementById('cn-compare-version');
-  var refInitial = document.getElementById('cn-ref-version').value;
-
-  function initCompareSelect() {
-    // Show all versions except reference
-    allVersions.forEach(function(v) {
-      if (v === refInitial) return;
-      var opt = document.createElement('option');
-      opt.value = v;
-      opt.selected = true;
-      opt.textContent = versionLabels[v];
-      cmpSel.appendChild(opt);
-    });
-  }
-  initCompareSelect();
-
-  // Update compare select when reference changes
-  var refSel = document.getElementById('cn-ref-version');
-  refSel.addEventListener('change', function() {
-    cmpSel.innerHTML = '';
-    var ref = refSel.value;
-    allVersions.forEach(function(v) {
-      if (v === ref) return;
-      var opt = document.createElement('option');
-      opt.value = v;
-      opt.selected = true;
-      opt.textContent = versionLabels[v];
-      cmpSel.appendChild(opt);
-    });
-    renderChineseVersionCompare();
+    return false;
   });
+}
 
-  // Build stats
-  function buildStats() {
-    var container = document.getElementById('cn-version-stats');
-    var diffCounts = CHINESE_VERSION_DATA.diff_counts;
-    container.innerHTML = allVersions.map(function(v) {
-      var d = diffCounts[v] || {diff: 0, total: 0};
-      var isLatest = v === 'v2013';
-      var cls = isLatest ? ' cn-vs-latest' : '';
-      var pct = d.total > 0 ? Math.round(d.diff / d.total * 100) : 0;
-      return '<div class="cn-version-stat' + cls + '">' +
-        '<div class="cn-vs-year">' + versionLabels[v] + '</div>' +
-        '<div class="cn-vs-count">' + d.diff + '<span style="font-size:14px;font-weight:400;color:var(--text-dim);">/' + d.total + '</span></div>' +
-        '<div class="cn-vs-label">' + (isLatest ? '基准版本' : '差异率 ' + pct + '%') + '</div>' +
-        '</div>';
-    }).join('');
+function mlRenderTable() {
+  var filtered = mlGetFiltered();
+  var langs = Array.from(ML_selectedLangs).filter(function(l) { return ML_LANGUAGES.indexOf(l) >= 0; });
+
+  var rc = document.getElementById('mlResultCount');
+  if (rc) rc.textContent = filtered.length + ' / ' + ML_DATA.length + ' units';
+
+  var headHtml = '<tr><th>English Name</th>';
+  for (var i = 0; i < langs.length; i++) {
+    headHtml += '<th class="ml-lang-col">' + mlGetFlag(langs[i]) + ' ' + mlGetLangName(langs[i]) + '</th>';
   }
-  buildStats();
+  headHtml += '</tr>';
+  document.getElementById('mlTableHead').innerHTML = headHtml;
 
-  // Render comparison table
-  window.renderChineseVersionCompare = function() {
-    var refVersion = document.getElementById('cn-ref-version').value;
-    var compareVersions = [];
-    var opts = document.getElementById('cn-compare-version').selectedOptions;
-    for (var i = 0; i < opts.length; i++) compareVersions.push(opts[i].value);
-    if (compareVersions.length === 0) return;
+  var empty = document.getElementById('mlEmptyState');
+  var tv = document.getElementById('mlTableView');
 
-    var diffOnly = document.getElementById('cn-diff-toggle').classList.contains('active');
-    var allCols = [refVersion].concat(compareVersions);
+  if (filtered.length === 0) {
+    document.getElementById('mlTableBody').innerHTML = '';
+    if (empty) empty.style.display = '';
+    if (tv) tv.style.display = 'none';
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+  if (tv) tv.style.display = '';
 
-    // Build header
-    var thead = document.getElementById('cn-compare-thead');
-    var th = '<tr><th class="col-english">English Name</th>';
-    allCols.forEach(function(v) {
-      var cls = v === refVersion ? 'col-ref' : '';
-      th += '<th class="' + cls + '">' + versionLabels[v] + '</th>';
-    });
-    th += '<th style="width:60px;">差异</th></tr>';
-    thead.innerHTML = th;
-
-    // Build body
-    var tbody = document.getElementById('cn-compare-tbody');
-    var rows = [];
-    var shownCount = 0;
-
-    data.forEach(function(row, idx) {
-      if (!row.english) return;
-      var refVal = row[refVersion] || '';
-      var cells = [];
-      var diffCount = 0;
-
-      allCols.forEach(function(v) {
-        var val = row[v] || '';
-        if (v !== refVersion && val && refVal && val !== refVal) {
-          cells.push('<td class="cell-diff">' + val + '</td>');
-          diffCount++;
-        } else if (v === refVersion) {
-          cells.push('<td class="cell-ref">' + (val || '<span class="cell-missing">—</span>') + '</td>');
-        } else {
-          cells.push('<td class="cell-same">' + (val || '<span class="cell-missing">—</span>') + '</td>');
-        }
-      });
-
-      var badge = diffCount > 0 ? '<span class="cn-diff-badge">' + diffCount + '</span>' : '';
-      var rowCls = diffCount > 0 ? ' row-diff' : '';
-
-      if (diffOnly && diffCount === 0) return;
-      shownCount++;
-      rows.push('<tr class="' + rowCls + '"><td style="font-weight:600;color:var(--text-bright);">' + row.english + '</td>' + cells.join('') + '<td style="text-align:center;">' + badge + '</td></tr>');
-    });
-
-    tbody.innerHTML = rows.join('');
-    document.getElementById('cn-row-count').textContent = '显示 ' + shownCount + ' / ' + data.length + ' 条';
-
-    // Build key divergent terms
-    buildKeyTable(refVersion, compareVersions);
-  };
-
-  function buildKeyTable(refVersion, compareVersions) {
-    var container = document.getElementById('cn-key-table');
-    var allCols = [refVersion].concat(compareVersions);
-    var keyRows = [];
-
-    data.forEach(function(row) {
-      if (!row.english) return;
-      var refVal = row[refVersion] || '';
-      var diffCount = 0;
-      compareVersions.forEach(function(v) {
-        var val = row[v] || '';
-        if (val && refVal && val !== refVal) diffCount++;
-      });
-      if (diffCount >= 2) {
-        var cells = allCols.map(function(v) {
-          var val = row[v] || '';
-          if (v !== refVersion && val && refVal && val !== refVal) {
-            return '<td class="cell-diff">' + val + '</td>';
-          } else if (v === refVersion) {
-            return '<td class="cell-ref">' + (val || '—') + '</td>';
-          }
-          return '<td class="cell-same">' + (val || '—') + '</td>';
-        });
-        keyRows.push({
-          english: row.english,
-          diffCount: diffCount,
-          cells: cells
-        });
-      }
-    });
-
-    keyRows.sort(function(a, b) { return b.diffCount - a.diffCount; });
-
-    var refLabel = versionLabels[refVersion];
-    var th = '<tr><th class="col-english">English Name</th>';
-    allCols.forEach(function(v) {
-      th += '<th class="' + (v === refVersion ? 'col-ref' : '') + '">' + versionLabels[v] + '</th>';
-    });
-    th += '</tr>';
-
-    var trs = keyRows.map(function(r) {
-      return '<tr class="row-diff"><td style="font-weight:600;color:var(--text-bright);">' + r.english + '</td>' + r.cells.join('') + '</tr>';
-    });
-
-    container.innerHTML = '<table class="cn-compare-table">' +
-      '<thead>' + th + '</thead>' +
-      '<tbody>' + trs.join('') + '</tbody></table>';
-    if (keyRows.length === 0) {
-      container.innerHTML += '<p style="color:var(--text-dim);padding:12px;">暂无显著差异术语。</p>';
+  var bodyHtml = '';
+  for (var j = 0; j < filtered.length; j++) {
+    var c = filtered[j];
+    bodyHtml += '<tr><td>' + (c.en || c.id) + '</td>';
+    for (var k = 0; k < langs.length; k++) {
+      var val = c.labels[langs[k]];
+      bodyHtml += '<td class="ml-lang-cell' + (val ? '' : ' missing') + '">' + (val || '\u2014') + '</td>';
     }
+    bodyHtml += '</tr>';
   }
+  document.getElementById('mlTableBody').innerHTML = bodyHtml;
+}
 
-  window.toggleDiffOnly = function() {
-    var btn = document.getElementById('cn-diff-toggle');
-    btn.classList.toggle('active');
-    btn.textContent = btn.classList.contains('active') ? '🔍 仅显示差异' : '📋 显示全部';
-    renderChineseVersionCompare();
-  };
+function mlRenderSingle() {
+  var filtered = mlGetFiltered();
+  var sel = document.getElementById('mlSingleSelect');
+  var lang = sel ? (sel.value || 'zh') : 'zh';
 
-  // Initial render
-  renderChineseVersionCompare();
-})();
+  var rc = document.getElementById('mlResultCount');
+  if (rc) rc.textContent = filtered.length + ' / ' + ML_DATA.length + ' units \u00b7 ' + mlGetFlag(lang) + ' ' + mlGetLangName(lang);
+
+  var empty = document.getElementById('mlEmptyState');
+  var tv = document.getElementById('mlTableView');
+
+  if (empty) empty.style.display = filtered.length === 0 ? '' : 'none';
+  if (tv) tv.style.display = filtered.length === 0 ? 'none' : '';
+
+  document.getElementById('mlTableHead').innerHTML = '<tr><th>English</th><th class="ml-lang-col">' + mlGetFlag(lang) + ' ' + mlGetLangName(lang) + '</th></tr>';
+
+  var bodyHtml = '';
+  for (var j = 0; j < filtered.length; j++) {
+    var c = filtered[j];
+    var val = c.labels[lang];
+    bodyHtml += '<tr><td>' + (c.en || c.id) + '</td><td class="ml-lang-cell' + (val ? '' : ' missing') + '">' + (val || '\u2014') + '</td></tr>';
+  }
+  document.getElementById('mlTableBody').innerHTML = bodyHtml;
+}
+
+function mlRenderCards() {
+  var filtered = mlGetFiltered();
+  var langs = Array.from(ML_selectedLangs).filter(function(l) { return ML_LANGUAGES.indexOf(l) >= 0; });
+
+  var rc = document.getElementById('mlResultCount');
+  if (rc) rc.textContent = filtered.length + ' / ' + ML_DATA.length + ' units';
+
+  var empty = document.getElementById('mlEmptyState');
+  if (empty) empty.style.display = filtered.length === 0 ? '' : 'none';
+
+  var html = '';
+  for (var j = 0; j < filtered.length; j++) {
+    var c = filtered[j];
+    html += '<div class="ml-card"><div class="ml-card-id">' + c.id + '</div><div class="ml-card-en">' + (c.en || c.id) + '</div><div class="ml-lang-row">';
+    for (var k = 0; k < langs.length; k++) {
+      var val = c.labels[langs[k]];
+      if (val) {
+        html += '<div class="ml-lang-tag"><span class="ml-lang-code">' + mlGetFlag(langs[k]) + '</span><span class="ml-lang-val">' + val + '</span></div>';
+      }
+    }
+    html += '</div></div>';
+  }
+  document.getElementById('mlCardView').innerHTML = html;
+}
+
+function mlRenderStats() {
+  var total = ML_DATA.length;
+  var perfectLangs = ML_LANGUAGES.filter(function(l) { return ML_COVERAGE[l] === total; }).length;
+  var container = document.getElementById('mlStatsBar');
+  if (!container) return;
+  container.innerHTML =
+    '<div class="ml-stat-pill"><div class="num">' + total + '</div><div class="lbl">Geological Units</div></div>' +
+    '<div class="ml-stat-pill"><div class="num">' + ML_LANGUAGES.length + '</div><div class="lbl">Languages</div></div>' +
+    '<div class="ml-stat-pill"><div class="num">' + perfectLangs + '</div><div class="lbl">Fully Covered</div></div>' +
+    '<div class="ml-stat-pill"><div class="num">' + (total * ML_LANGUAGES.length) + '</div><div class="lbl">Translation Entries</div></div>';
+}
+
+// Initialize
+mlRenderStats();
+mlRenderLangChips();
+mlRenderTable();
 
 </script>
 
@@ -2373,7 +1967,7 @@ var I18N_DICT = {
     "section.explorer": "Data Explorer",
     "section.explorer.sub": "Browse and search geologic time scale data by version",
     "section.lang": "🌐 Multilingual Geologic Time Scale",
-    "section.lang.sub": "ICS 2024/12 International Chronostratigraphic Chart in 6 languages — compare and explore terminology across Chinese, Japanese, Korean, French, Spanish and English",
+    "section.lang.sub": "ICS 2024/12 International Chronostratigraphic Chart in 26 languages — search and compare geological time scale terminology across languages",
     // Validation
     "validation.swaps": "Start/End swaps corrected",
     "validation.issues": "Issues detected",
@@ -2493,7 +2087,7 @@ var I18N_DICT = {
     "section.explorer": "数据浏览器",
     "section.explorer.sub": "按版本浏览和搜索地质年代表数据",
     "section.lang": "🌐 多语言地质年代表",
-    "section.lang.sub": "ICS 2024/12国际年代地层表6种语言版本 — 比较和探索中文、日文、韩文、法文、西班牙文和英文术语",
+    "section.lang.sub": "ICS 2024/12国际年代地层表26种语言版本 — 搜索和对比不同语言的地质年代术语",
     // Validation
     "validation.swaps": "首尾值互换已修正",
     "validation.issues": "检测到的问题",
