@@ -367,25 +367,6 @@ footer a { color: var(--accent); text-decoration: none; }
 .ml-stat-pill .num { font-size: 22px; font-weight: 700; color: var(--accent); }
 .ml-stat-pill .lbl { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
 
-.ml-view-toggle { display: flex; justify-content: center; gap: 0; margin-bottom: 20px; }
-.ml-view-toggle button { padding: 8px 20px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-dim); cursor: pointer; font-size: 13px; transition: all 0.2s; font-family: var(--font); }
-.ml-view-toggle button:first-child { border-radius: 8px 0 0 8px; }
-.ml-view-toggle button:last-child { border-radius: 0 8px 8px 0; }
-.ml-view-toggle button.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
-.ml-view-toggle button:hover:not(.active) { color: var(--text-bright); }
-
-.ml-lang-bar { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
-.ml-lang-bar .ml-bar-title { font-size: 13px; font-weight: 600; color: var(--text-dim); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
-.ml-quick-actions { display: flex; gap: 8px; }
-.ml-quick-btn { font-size: 11px; padding: 2px 10px; border-radius: 4px; border: 1px solid var(--border); background: transparent; color: var(--text-dim); cursor: pointer; font-family: var(--font); }
-.ml-quick-btn:hover { border-color: var(--accent); color: var(--accent); }
-.ml-lang-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.ml-lang-chip { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-dim); transition: all 0.15s; user-select: none; }
-.ml-lang-chip:hover { border-color: var(--accent); }
-.ml-lang-chip.selected { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
-.ml-lang-chip .flag { font-size: 16px; }
-.ml-lang-chip .count { font-size: 10px; color: var(--text-dim); margin-left: 2px; }
-
 .ml-search-row { display: flex; gap: 12px; margin-bottom: 16px; align-items: center; }
 .ml-search-row input { flex: 1; padding: 10px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 13px; outline: none; font-family: var(--font); }
 .ml-search-row input:focus { border-color: var(--accent); }
@@ -409,23 +390,81 @@ footer a { color: var(--accent); text-decoration: none; }
 .ml-table-wrap tr:hover:nth-child(even) td { background: var(--accent-dim); }
 .ml-table-wrap tr:hover:nth-child(even) td:first-child { background: var(--accent-dim); }
 
-.ml-card-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-.ml-card-grid.active { display: grid; }
-.ml-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-.ml-card .ml-card-id { font-size: 10px; color: var(--text-dim); margin-bottom: 4px; }
-.ml-card .ml-card-en { font-size: 16px; font-weight: 600; color: var(--text-bright); margin-bottom: 8px; }
-.ml-card .ml-lang-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.ml-card .ml-lang-tag { font-size: 11px; padding: 3px 8px; border-radius: 4px; background: var(--bg-card); border: 1px solid var(--border); }
-.ml-card .ml-lang-tag .ml-lang-code { color: var(--text-dim); font-size: 9px; margin-right: 3px; }
-.ml-card .ml-lang-tag .ml-lang-val { color: var(--text); }
-
-.ml-single-selector { display: none; justify-content: center; gap: 12px; margin-bottom: 20px; align-items: center; }
-.ml-single-selector.active { display: flex; }
-.ml-single-selector select { padding: 8px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 13px; outline: none; font-family: var(--font); }
-.ml-single-selector select:focus { border-color: var(--accent); }
-
 .ml-empty { text-align: center; padding: 40px; color: var(--text-dim); }
 .ml-empty .emoji { font-size: 48px; margin-bottom: 12px; }
+
+.ml-lang-bar { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+.ml-lang-bar .ml-bar-title { font-size: 13px; font-weight: 600; color: var(--text-dim); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+.ml-quick-actions { display: flex; gap: 8px; }
+.ml-quick-btn { font-size: 11px; padding: 2px 10px; border-radius: 4px; border: 1px solid var(--border); background: transparent; color: var(--text-dim); cursor: pointer; font-family: var(--font); }
+.ml-quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ml-lang-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ml-lang-chip { display: flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-dim); transition: all 0.15s; user-select: none; }
+.ml-lang-chip:hover { border-color: var(--accent); }
+.ml-lang-chip.selected { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+.ml-lang-chip .count { font-size: 10px; color: var(--text-dim); margin-left: 2px; }
+
+/* ===== Chinese Version Comparison ===== */
+.cn-compare-wrap { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+.cn-compare-title { font-size: 18px; font-weight: 700; color: var(--text-bright); margin-bottom: 6px; }
+.cn-compare-subtitle { font-size: 13px; color: var(--text-dim); margin-bottom: 16px; }
+
+.cn-version-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.cn-version-stat {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 16px; text-align: center; min-width: 130px; flex: 1;
+}
+.cn-version-stat .cn-vs-year { font-size: 13px; color: var(--text-dim); margin-bottom: 4px; }
+.cn-version-stat .cn-vs-count { font-size: 22px; font-weight: 700; color: var(--accent); }
+.cn-version-stat .cn-vs-label { font-size: 11px; color: var(--text-dim); }
+.cn-version-stat.cn-vs-latest { border-color: var(--accent); background: rgba(99,179,237,0.08); }
+
+.cn-compare-toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.cn-compare-toolbar select {
+  background: var(--bg-card); color: var(--text-bright); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 12px; font-size: 13px; font-family: var(--font); cursor: pointer;
+}
+.cn-compare-toolbar label { font-size: 13px; color: var(--text-dim); }
+.cn-toggle-diff-only {
+  background: var(--bg-elevated); color: var(--text-dim); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: var(--font);
+}
+.cn-toggle-diff-only.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.cn-compare-table-wrap { overflow-x: auto; max-height: 65vh; overflow-y: auto; }
+.cn-compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cn-compare-table thead { position: sticky; top: 0; z-index: 2; }
+.cn-compare-table th {
+  background: var(--bg-card); color: var(--text-dim); font-weight: 600; padding: 10px 12px;
+  text-align: left; border-bottom: 2px solid var(--border); white-space: nowrap;
+}
+.cn-compare-table th.col-english { color: var(--text-bright); min-width: 140px; }
+.cn-compare-table th.col-ref { color: var(--accent); }
+.cn-compare-table td {
+  padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle;
+}
+.cn-compare-table tr:hover { background: rgba(99,179,237,0.05); }
+.cn-compare-table tr.row-diff { background: rgba(237,137,54,0.06); }
+.cn-compare-table tr.row-diff:hover { background: rgba(237,137,54,0.10); }
+.cn-compare-table td.cell-diff {
+  color: #ed8936; font-weight: 600; position: relative;
+}
+.cn-compare-table td.cell-same { color: var(--text-dim); }
+.cn-compare-table td.cell-missing { color: var(--text-dim); font-style: italic; }
+.cn-compare-table td.cell-ref { color: var(--accent); font-weight: 600; }
+
+.cn-diff-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px;
+  background: rgba(237,137,54,0.18); color: #ed8936; margin-left: 6px; font-weight: 600;
+}
+
+/* ===== References & Notes ===== */
+.ml-refs-wrap { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+.ml-refs-title { font-size: 16px; font-weight: 700; color: var(--text-bright); margin-bottom: 10px; }
+.ml-refs-list { font-size: 13px; color: var(--text-dim); line-height: 1.8; }
+.ml-refs-list li { margin-bottom: 4px; }
+.ml-refs-list a { color: var(--accent); text-decoration: none; }
+.ml-refs-list a:hover { text-decoration: underline; }
 
 </style>
 <script>
@@ -750,17 +789,6 @@ pred = clf.predict(test_feat)   # → version assignments for 2,479 test records
   <div class="card">
     <div class="ml-stats-bar" id="mlStatsBar"></div>
 
-    <div class="ml-view-toggle">
-      <button id="mlBtnTable" onclick="mlSetMode('table')" class="active">📋 Comparison Table</button>
-      <button id="mlBtnSingle" onclick="mlSetMode('single')">🌐 Single Language</button>
-      <button id="mlBtnCard" onclick="mlSetMode('card')">🃏 Card View</button>
-    </div>
-
-    <div class="ml-single-selector" id="mlSingleSelector">
-      <span style="color:var(--text-dim);font-size:13px;">Select Language:</span>
-      <select id="mlSingleSelect" onchange="mlRenderView()"></select>
-    </div>
-
     <div class="ml-lang-bar">
       <div class="ml-bar-title">
         <span>Select Languages to Compare</span>
@@ -775,7 +803,7 @@ pred = clf.predict(test_feat)   # → version assignments for 2,479 test records
     </div>
 
     <div class="ml-search-row">
-      <input type="text" id="mlSearchInput" placeholder="Search geological time scale names (English / Chinese / Japanese / Korean / French...)" oninput="mlRenderView()">
+      <input type="text" id="mlSearchInput" placeholder="Search geological time scale names (English / Chinese / Japanese / Korean / French...)" oninput="mlRenderTable()">
       <span class="ml-result-count" id="mlResultCount"></span>
     </div>
 
@@ -786,11 +814,60 @@ pred = clf.predict(test_feat)   # → version assignments for 2,479 test records
       </table>
     </div>
 
-    <div class="ml-card-grid" id="mlCardView"></div>
     <div class="ml-empty" id="mlEmptyState" style="display:none;">
       <div class="emoji">🔍</div>
       <p>No matching geological time units</p>
     </div>
+  </div>
+
+  <!-- Chinese Version Comparison -->
+  <div class="cn-compare-wrap" id="cn-compare-section">
+    <h3 class="cn-compare-title">🇨🇳 中文译名版本对比 · Chinese Translation Version Comparison</h3>
+    <p class="cn-compare-subtitle">同一英文地质年代名称在五个中文参考来源中的翻译差异 — 展示中国地质学界术语的演变历程（1993-2013）</p>
+
+    <div class="cn-version-stats" id="cn-version-stats"></div>
+
+    <div class="cn-compare-toolbar">
+      <label>对比基准 (Reference):</label>
+      <select id="cn-ref-version" onchange="renderChineseVersionCompare()">
+        <option value="v2013">国际年代地层表 (2013) — 最新</option>
+        <option value="v2011">中国地层表 (2011)</option>
+        <option value="v2003">戎嘉余等 (2003)</option>
+        <option value="v2000">金玉玕等 (2000)</option>
+        <option value="v1993">地质学名词 (1993) — 最早</option>
+      </select>
+      <label>对比版本:</label>
+      <select id="cn-compare-version" onchange="renderChineseVersionCompare()" multiple size="1" style="height:auto;min-width:220px;"></select>
+      <button class="cn-toggle-diff-only active" id="cn-diff-toggle" onclick="toggleDiffOnly()">🔍 仅显示差异</button>
+      <span style="font-size:12px;color:var(--text-dim);margin-left:auto;" id="cn-row-count"></span>
+    </div>
+
+    <div class="cn-compare-table-wrap" id="cn-compare-table-wrap">
+      <table class="cn-compare-table" id="cn-compare-table">
+        <thead id="cn-compare-thead"></thead>
+        <tbody id="cn-compare-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="cn-key-table-wrap">
+      <div class="cn-key-table-title" style="font-size:15px;font-weight:700;color:var(--text-bright);margin:20px 0 6px;">🔑 关键差异术语 · Key Divergent Terms</div>
+      <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">五个版本中翻译差异最显著的地质年代名称（至少有2个来源与2013标准不同）</div>
+      <div id="cn-key-table"></div>
+    </div>
+  </div>
+
+  <!-- References & Notes -->
+  <div class="ml-refs-wrap">
+    <div class="ml-refs-title">📚 参考文献与引用说明 · References & Source Notes</div>
+    <ul class="ml-refs-list">
+      <li><strong>多语言数据来源：</strong>International Commission on Stratigraphy (ICS), <em>International Chronostratigraphic Chart 2024/12</em>. 26 languages, 201 geological units. <a href="https://stratigraphy.org" target="_blank">stratigraphy.org</a></li>
+      <li><strong>中文版本 — 地质学名词 (1993)：</strong>全国自然科学名词审定委员会, 《地质学名词》, 科学出版社, 1993.</li>
+      <li><strong>中文版本 — 金玉玕等 (2000)：</strong>金玉玕, 王向东, 尚庆华 等. 《国际年代地层表》说明. 地层学杂志, 2000, 24(增刊).</li>
+      <li><strong>中文版本 — 戎嘉余等 (2003)：</strong>戎嘉余, 方宗杰, 陈旭 等. 《国际地层表》说明. 地层学杂志, 2003, 27(增刊).</li>
+      <li><strong>中文版本 — 中国地层表 (2011)：</strong>中国地层典编委会. 《中国地层表》. 北京: 地质出版社, 2011.</li>
+      <li><strong>中文版本 — 国际年代地层表 (2013)：</strong>国际地层委员会. 《国际年代地层表》中文版, 2013.</li>
+      <li><strong>数据整理与维护：</strong>Hongwei Wang, GTSKB Project. <a href="https://github.com/Hongwei2021/gtsdb" target="_blank">GitHub (hongwei2021/gtsdb)</a></li>
+    </ul>
   </div>
 </section>
 
@@ -1721,10 +1798,19 @@ window.toggleValidation = function() {
 
 var ML_DATA = MULTILANG_FLAT_DATA || [];
 var ML_selectedLangs = new Set(['en', 'zh', 'ja', 'ko', 'fr', 'de', 'es', 'it']);
-var ML_mode = 'table';
 
-function mlGetFlag(lang) { return ML_LANG_FLAGS[lang] || ''; }
-function mlGetLangName(lang) { return ML_LANG_NAMES[lang] || lang; }
+// English language names (no flags)
+var ML_LANG_EN = {
+  'en': 'English', 'zh': 'Chinese', 'ja': 'Japanese', 'ko': 'Korean',
+  'fr': 'French', 'de': 'German', 'es': 'Spanish', 'es-a': 'Spanish (AR)',
+  'it': 'Italian', 'pt': 'Portuguese', 'pt-br': 'Portuguese (BR)',
+  'ru': 'Russian', 'nl': 'Dutch', 'nl-be': 'Dutch (BE)', 'pl': 'Polish',
+  'cs': 'Czech', 'sk': 'Slovak', 'hu': 'Hungarian', 'fi': 'Finnish',
+  'no': 'Norwegian', 'lt': 'Lithuanian', 'tr': 'Turkish',
+  'az': 'Azerbaijani', 'id': 'Indonesian', 'ca': 'Catalan', 'eu': 'Basque'
+};
+
+function mlGetLangName(lang) { return ML_LANG_EN[lang] || lang; }
 
 function mlRenderLangChips() {
   var container = document.getElementById('mlLangChips');
@@ -1732,73 +1818,39 @@ function mlRenderLangChips() {
   container.innerHTML = ML_LANGUAGES.map(function(lang) {
     var sel = ML_selectedLangs.has(lang);
     return '<div class="ml-lang-chip ' + (sel ? 'selected' : '') + '" onclick="mlToggleLang(\'' + lang + '\')">' +
-      '<span class="flag">' + mlGetFlag(lang) + '</span>' +
       '<span>' + mlGetLangName(lang) + '</span>' +
-      '<span class="count">' + (ML_COVERAGE[lang] || 0) + '/201</span>' +
+      '<span class="count">' + (ML_COVERAGE[lang] || 0) + '</span>' +
       '</div>';
   }).join('');
 }
 
 function mlToggleLang(lang) {
   if (ML_selectedLangs.has(lang)) {
-    if (ML_selectedLangs.size <= 1 && ML_mode === 'table') return;
+    if (ML_selectedLangs.size <= 1) return;
     ML_selectedLangs.delete(lang);
   } else {
     ML_selectedLangs.add(lang);
   }
   mlRenderLangChips();
-  mlRenderView();
+  mlRenderTable();
 }
 
 function mlSelectTop(n) {
   ML_selectedLangs = new Set(ML_LANGUAGES.slice(0, n));
   mlRenderLangChips();
-  mlRenderView();
+  mlRenderTable();
 }
 
 function mlSelectAll() {
   ML_selectedLangs = new Set(ML_LANGUAGES);
   mlRenderLangChips();
-  mlRenderView();
+  mlRenderTable();
 }
 
 function mlDeselectAll() {
   ML_selectedLangs = new Set();
   mlRenderLangChips();
-  mlRenderView();
-}
-
-function mlSetMode(m) {
-  ML_mode = m;
-  var btnTable = document.getElementById('mlBtnTable');
-  var btnSingle = document.getElementById('mlBtnSingle');
-  var btnCard = document.getElementById('mlBtnCard');
-  if (btnTable) btnTable.classList.toggle('active', m === 'table');
-  if (btnSingle) btnSingle.classList.toggle('active', m === 'single');
-  if (btnCard) btnCard.classList.toggle('active', m === 'card');
-
-  var tv = document.getElementById('mlTableView');
-  var cv = document.getElementById('mlCardView');
-  var ss = document.getElementById('mlSingleSelector');
-  if (tv) tv.style.display = m === 'table' ? '' : 'none';
-  if (cv) cv.classList.toggle('active', m === 'card');
-  if (ss) ss.classList.toggle('active', m === 'single');
-
-  if (m === 'single') {
-    var sel = document.getElementById('mlSingleSelect');
-    if (sel && !sel.options.length) {
-      sel.innerHTML = ML_LANGUAGES.map(function(l) {
-        return '<option value="' + l + '"' + (l === 'zh' ? ' selected' : '') + '>' + mlGetFlag(l) + ' ' + mlGetLangName(l) + '</option>';
-      }).join('');
-    }
-  }
-  mlRenderView();
-}
-
-function mlRenderView() {
-  if (ML_mode === 'table') mlRenderTable();
-  else if (ML_mode === 'single') mlRenderSingle();
-  else if (ML_mode === 'card') mlRenderCards();
+  mlRenderTable();
 }
 
 function mlGetFiltered() {
@@ -1821,19 +1873,27 @@ function mlRenderTable() {
   var rc = document.getElementById('mlResultCount');
   if (rc) rc.textContent = filtered.length + ' / ' + ML_DATA.length + ' units';
 
+  var empty = document.getElementById('mlEmptyState');
+  var tv = document.getElementById('mlTableView');
+
+  if (langs.length === 0) {
+    document.getElementById('mlTableHead').innerHTML = '';
+    document.getElementById('mlTableBody').innerHTML = '';
+    if (empty) { empty.style.display = ''; empty.querySelector('p').textContent = 'Please select at least one language'; }
+    if (tv) tv.style.display = 'none';
+    return;
+  }
+
   var headHtml = '<tr><th>English Name</th>';
   for (var i = 0; i < langs.length; i++) {
-    headHtml += '<th class="ml-lang-col">' + mlGetFlag(langs[i]) + ' ' + mlGetLangName(langs[i]) + '</th>';
+    headHtml += '<th class="ml-lang-col">' + mlGetLangName(langs[i]) + '</th>';
   }
   headHtml += '</tr>';
   document.getElementById('mlTableHead').innerHTML = headHtml;
 
-  var empty = document.getElementById('mlEmptyState');
-  var tv = document.getElementById('mlTableView');
-
   if (filtered.length === 0) {
     document.getElementById('mlTableBody').innerHTML = '';
-    if (empty) empty.style.display = '';
+    if (empty) { empty.style.display = ''; empty.querySelector('p').textContent = 'No matching geological time units'; }
     if (tv) tv.style.display = 'none';
     return;
   }
@@ -1853,56 +1913,6 @@ function mlRenderTable() {
   document.getElementById('mlTableBody').innerHTML = bodyHtml;
 }
 
-function mlRenderSingle() {
-  var filtered = mlGetFiltered();
-  var sel = document.getElementById('mlSingleSelect');
-  var lang = sel ? (sel.value || 'zh') : 'zh';
-
-  var rc = document.getElementById('mlResultCount');
-  if (rc) rc.textContent = filtered.length + ' / ' + ML_DATA.length + ' units \u00b7 ' + mlGetFlag(lang) + ' ' + mlGetLangName(lang);
-
-  var empty = document.getElementById('mlEmptyState');
-  var tv = document.getElementById('mlTableView');
-
-  if (empty) empty.style.display = filtered.length === 0 ? '' : 'none';
-  if (tv) tv.style.display = filtered.length === 0 ? 'none' : '';
-
-  document.getElementById('mlTableHead').innerHTML = '<tr><th>English</th><th class="ml-lang-col">' + mlGetFlag(lang) + ' ' + mlGetLangName(lang) + '</th></tr>';
-
-  var bodyHtml = '';
-  for (var j = 0; j < filtered.length; j++) {
-    var c = filtered[j];
-    var val = c.labels[lang];
-    bodyHtml += '<tr><td>' + (c.en || c.id) + '</td><td class="ml-lang-cell' + (val ? '' : ' missing') + '">' + (val || '\u2014') + '</td></tr>';
-  }
-  document.getElementById('mlTableBody').innerHTML = bodyHtml;
-}
-
-function mlRenderCards() {
-  var filtered = mlGetFiltered();
-  var langs = Array.from(ML_selectedLangs).filter(function(l) { return ML_LANGUAGES.indexOf(l) >= 0; });
-
-  var rc = document.getElementById('mlResultCount');
-  if (rc) rc.textContent = filtered.length + ' / ' + ML_DATA.length + ' units';
-
-  var empty = document.getElementById('mlEmptyState');
-  if (empty) empty.style.display = filtered.length === 0 ? '' : 'none';
-
-  var html = '';
-  for (var j = 0; j < filtered.length; j++) {
-    var c = filtered[j];
-    html += '<div class="ml-card"><div class="ml-card-id">' + c.id + '</div><div class="ml-card-en">' + (c.en || c.id) + '</div><div class="ml-lang-row">';
-    for (var k = 0; k < langs.length; k++) {
-      var val = c.labels[langs[k]];
-      if (val) {
-        html += '<div class="ml-lang-tag"><span class="ml-lang-code">' + mlGetFlag(langs[k]) + '</span><span class="ml-lang-val">' + val + '</span></div>';
-      }
-    }
-    html += '</div></div>';
-  }
-  document.getElementById('mlCardView').innerHTML = html;
-}
-
 function mlRenderStats() {
   var total = ML_DATA.length;
   var perfectLangs = ML_LANGUAGES.filter(function(l) { return ML_COVERAGE[l] === total; }).length;
@@ -1919,6 +1929,174 @@ function mlRenderStats() {
 mlRenderStats();
 mlRenderLangChips();
 mlRenderTable();
+
+// ====== CHINESE VERSION COMPARISON (5 versions, 1993-2013) ======
+var CHINESE_VERSION_DATA = {"data": [{"english": "Calabrian", "v2003": "卡拉布里亚阶", "v2011": "卡拉布里雅阶", "v2013": "卡拉布里雅阶"}, {"english": "Gelasian", "v1993": "格拉斯阶", "v2000": "格拉斯阶", "v2003": "杰拉阶", "v2011": "格拉斯阶", "v2013": "杰拉阶"}, {"english": "Piacenzian", "v1993": "皮亚琴察阶", "v2000": "皮亚森兹阶", "v2003": "皮亚琴察阶", "v2011": "皮亚琴察阶", "v2013": "皮亚琴察阶"}, {"english": "Zanclenean", "v1993": "赞克尔阶", "v2000": "赞克尔阶", "v2003": "赞克尔阶", "v2011": "赞克尔阶", "v2013": "赞克勒阶"}, {"english": "Messinian", "v1993": "墨西拿阶", "v2000": "梅辛阶", "v2003": "墨西拿阶", "v2011": "墨西拿阶", "v2013": "墨西拿阶"}, {"english": "Tortonian", "v1993": "托尔托纳阶", "v2000": "托尔通阶", "v2003": "托尔托纳阶", "v2011": "托尔托纳阶", "v2013": "托尔托纳阶"}, {"english": "Serravallian", "v1993": "塞拉瓦勒阶", "v2000": "塞拉瓦儿阶", "v2003": "塞拉瓦莱阶", "v2011": "塞拉瓦勒阶", "v2013": "塞拉瓦莱阶"}, {"english": "Langhian", "v1993": "兰海阶", "v2000": "兰哥阶", "v2003": "兰盖阶", "v2011": "兰海阶", "v2013": "兰盖阶"}, {"english": "Burdigalian", "v1993": "布尔迪加尔阶", "v2000": "布尔迪加尔阶", "v2003": "波尔多阶", "v2011": "布尔迪加尔阶", "v2013": "波尔多阶"}, {"english": "Aquitanian", "v1993": "阿基坦阶", "v2000": "阿启坦阶", "v2003": "阿基坦阶", "v2011": "阿基坦阶", "v2013": "阿基坦阶"}, {"english": "Chattian", "v1993": "夏特阶", "v2000": "夏特阶", "v2003": "卡塞尔阶", "v2011": "夏特阶", "v2013": "夏特阶"}, {"english": "Rupelian", "v1993": "吕珀尔阶", "v2000": "鲁培尔阶", "v2003": "吕珀尔阶", "v2011": "吕珀尔阶", "v2013": "吕珀尔阶"}, {"english": "Priabonian", "v1993": "普利亚本阶", "v2000": "普利亚本阶", "v2003": "普利亚波纳阶", "v2011": "普利亚本阶", "v2013": "普利亚本阶"}, {"english": "Bartonian", "v1993": "巴顿阶", "v2000": "巴尔通阶", "v2003": "巴顿阶", "v2011": "巴顿阶", "v2013": "巴顿阶"}, {"english": "Lutetian", "v1993": "路特阶", "v2000": "鲁帝特阶", "v2003": "卢泰特阶", "v2011": "路特阶", "v2013": "卢泰特阶"}, {"english": "Ypresian", "v1993": "伊普尔阶", "v2000": "伊普里斯阶", "v2003": "伊普里斯阶", "v2011": "伊普尔阶", "v2013": "伊普里斯阶"}, {"english": "Thanetian", "v1993": "塔内特阶", "v2000": "坦尼特阶", "v2003": "珊奈特阶", "v2011": "塔内特阶", "v2013": "坦尼特阶"}, {"english": "Selandian", "v2000": "塞兰特阶", "v2003": "西兰阶", "v2011": "赛兰特阶", "v2013": "塞兰特阶"}, {"english": "Danian", "v1993": "丹尼阶", "v2000": "丹尼阶", "v2003": "丹麦阶", "v2011": "丹尼阶", "v2013": "丹麦阶"}, {"english": "Maastrichtian", "v1993": "马斯特里赫特阶", "v2000": "马斯特里赫特阶", "v2003": "马斯特里赫特阶", "v2011": "马斯特里赫特阶", "v2013": "马斯特里赫特阶"}, {"english": "Campanian", "v1993": "坎潘阶", "v2000": "坎潘阶", "v2003": "坎潘阶", "v2011": "坎潘阶", "v2013": "坎潘阶"}, {"english": "Santonian", "v1993": "桑顿阶", "v2000": "三冬阶", "v2003": "圣通阶", "v2011": "桑顿阶", "v2013": "圣通阶"}, {"english": "Coniacian", "v1993": "科尼亚克阶", "v2000": "康尼亚克阶", "v2003": "科尼亚克阶", "v2011": "科尼亚克阶", "v2013": "科尼亚克阶"}, {"english": "Turonian", "v1993": "土仑阶", "v2000": "土仑阶", "v2003": "土仑阶", "v2011": "土伦阶", "v2013": "土伦阶"}, {"english": "Cenomanian", "v1993": "塞诺曼阶", "v2000": "赛诺曼阶", "v2003": "赛诺曼阶", "v2011": "塞诺曼阶", "v2013": "塞诺曼阶"}, {"english": "Albian", "v1993": "阿尔必阶", "v2000": "阿尔布阶", "v2003": "阿尔布阶", "v2011": "阿尔必阶", "v2013": "阿尔布阶"}, {"english": "Aptian", "v1993": "阿普特阶", "v2000": "阿普特阶", "v2003": "阿普特阶", "v2011": "阿普特阶", "v2013": "阿普特阶"}, {"english": "Barremian", "v1993": "巴列姆阶", "v2000": "巴雷姆阶", "v2003": "巴雷姆阶", "v2011": "巴列姆阶", "v2013": "巴雷姆阶"}, {"english": "Hauterivian", "v1993": "欧特里沃阶", "v2000": "欧特里夫阶", "v2003": "欧特雷夫阶", "v2011": "欧特里沃阶", "v2013": "欧特里夫阶"}, {"english": "Valanginian", "v1993": "凡兰吟阶", "v2000": "凡兰吟阶", "v2003": "瓦兰吟阶", "v2011": "瓦兰吟阶", "v2013": "瓦兰吟阶"}, {"english": "Berriasian", "v1993": "贝里阿斯阶", "v2000": "贝利阿斯阶", "v2003": "贝利阿斯阶", "v2011": "贝里阿斯阶", "v2013": "贝里阿斯阶"}, {"english": "Tithonian", "v1993": "提塘阶", "v2000": "提塘阶", "v2003": "提通阶", "v2011": "提塘阶", "v2013": "提塘阶"}, {"english": "Kimmeridgian", "v1993": "基默里奇阶", "v2000": "基末利阶", "v2003": "钦莫利阶", "v2011": "基默里奇阶", "v2013": "钦莫利阶"}, {"english": "Oxfordian", "v1993": "牛津阶", "v2000": "牛津阶", "v2003": "牛津阶", "v2011": "牛津阶", "v2013": "牛津阶"}, {"english": "Callovian", "v1993": "卡洛维阶", "v2000": "卡路夫阶", "v2003": "卡路夫阶", "v2011": "卡洛维阶", "v2013": "卡洛夫阶"}, {"english": "Bathonian", "v1993": "巴通阶", "v2000": "巴通阶", "v2003": "巴通阶", "v2011": "巴通阶", "v2013": "巴通阶"}, {"english": "Bajocian", "v1993": "巴柔阶", "v2000": "巴柔阶", "v2003": "巴柔阶", "v2011": "巴柔阶", "v2013": "巴柔阶"}, {"english": "Aalenian", "v1993": "阿伦阶", "v2000": "阿林阶", "v2003": "阿连阶", "v2011": "阿伦阶", "v2013": "阿林阶"}, {"english": "Toarcian", "v1993": "图阿尔阶", "v2000": "土阿辛阶", "v2003": "托阿尔阶", "v2011": "图阿尔阶", "v2013": "托阿尔阶"}, {"english": "Pliensbachian", "v1993": "普林斯巴赫阶", "v2000": "普林斯巴阶", "v2003": "普林斯巴阶", "v2011": "普林斯巴赫阶", "v2013": "普林斯巴阶"}, {"english": "Sinemurian", "v1993": "西涅缪尔阶", "v2000": "辛涅缪尔阶", "v2003": "辛涅缪尔阶", "v2011": "西涅缪尔阶", "v2013": "辛涅缪尔阶"}, {"english": "Hettangian", "v1993": "埃唐日阶", "v2000": "赫塘阶", "v2003": "赫塘阶", "v2011": "赫唐阶", "v2013": "赫塘阶"}, {"english": "Rhaetian", "v1993": "瑞替阶", "v2000": "瑞替阶", "v2003": "瑞替阶", "v2011": "瑞替阶", "v2013": "瑞替阶"}, {"english": "Norian", "v1993": "诺利阶", "v2000": "诺利阶", "v2003": "诺利阶", "v2011": "诺利阶", "v2013": "诺利阶"}, {"english": "Carnian", "v1993": "卡尼阶", "v2000": "卡尼阶", "v2003": "卡尼阶", "v2011": "卡尼阶", "v2013": "卡尼阶"}, {"english": "Ladinian", "v1993": "拉丁阶", "v2000": "拉丁阶", "v2003": "拉丁阶", "v2011": "拉丁阶", "v2013": "拉丁阶"}, {"english": "Anisian", "v1993": "安尼阶", "v2000": "安尼阶", "v2003": "安尼阶", "v2011": "安尼阶", "v2013": "安尼阶"}, {"english": "Olenekian", "v1993": "奥列尼奥克阶", "v2000": "奥伦尼克阶", "v2003": "奥伦尼克阶", "v2011": "奥伦尼克阶", "v2013": "奥伦尼克阶"}, {"english": "Induan", "v1993": "印度阶", "v2000": "印度阶", "v2003": "印度阶", "v2011": "印度阶", "v2013": "印度阶"}, {"english": "Changhsingian", "v1993": "长兴阶", "v2000": "长兴阶", "v2003": "长兴阶", "v2011": "长兴阶", "v2013": "长兴阶"}, {"english": "Wuchiapingian", "v1993": "吴家坪阶", "v2000": "吴家坪阶", "v2003": "吴家坪阶", "v2011": "吴家坪阶", "v2013": "吴家坪阶"}, {"english": "Capitanian", "v2000": "卡匹敦阶", "v2003": "卡匹敦阶", "v2011": "卡匹敦阶", "v2013": "卡匹敦阶"}, {"english": "Wordian", "v2000": "沃德阶", "v2003": "沃德阶", "v2011": "沃德阶", "v2013": "沃德阶"}, {"english": "Roadian", "v2000": "罗德阶", "v2003": "罗德阶", "v2011": "罗德阶", "v2013": "罗德阶"}, {"english": "Kungurian", "v1993": "空谷阶", "v2000": "空谷阶", "v2003": "空谷阶", "v2011": "空谷阶", "v2013": "空谷阶"}, {"english": "Artinskian", "v1993": "亚丁斯克阶", "v2000": "亚丁斯克阶", "v2003": "亚丁斯克阶", "v2011": "亚丁斯克阶", "v2013": "亚丁斯克阶"}, {"english": "Sakmarian", "v1993": "萨克马尔阶", "v2000": "萨克马尔阶", "v2003": "萨克马尔阶", "v2011": "萨克马尔阶", "v2013": "萨克马尔阶"}, {"english": "Asselian", "v1993": "阿瑟尔阶", "v2000": "阿瑟尔阶", "v2003": "阿瑟尔阶", "v2011": "阿瑟尔阶", "v2013": "阿瑟尔阶"}, {"english": "Gzhelian", "v1993": "格舍尔阶", "v2000": "格舍尔阶", "v2003": "哲尔阶", "v2011": "格舍尔阶", "v2013": "格舍尔阶"}, {"english": "Kasimovian", "v1993": "卡西莫夫阶", "v2000": "卡西莫夫阶", "v2003": "卡西莫夫阶", "v2011": "卡西莫夫阶", "v2013": "卡西莫夫阶"}, {"english": "Moscovian", "v1993": "莫斯科阶", "v2000": "莫斯科阶", "v2003": "莫斯科阶", "v2011": "莫斯科阶", "v2013": "莫斯科阶"}, {"english": "Bashkirian", "v1993": "巴什基尔阶", "v2000": "巴什基尔阶", "v2003": "巴什基尔阶", "v2011": "巴什基尔阶", "v2013": "巴什基尔阶"}, {"english": "Serpukhovian", "v2000": "谢尔普霍夫阶", "v2003": "谢尔普霍夫阶", "v2011": "谢尔普霍夫阶", "v2013": "谢尔普霍夫阶"}, {"english": "Visean", "v1993": "维宪阶", "v2000": "维宪阶", "v2003": "维宪阶", "v2011": "维宪阶", "v2013": "维宪阶"}, {"english": "Tournaisian", "v1993": "杜内阶", "v2000": "杜内阶", "v2003": "杜内阶", "v2011": "杜内阶", "v2013": "杜内阶"}, {"english": "Famennian", "v1993": "法门阶", "v2000": "法门阶", "v2003": "法门阶", "v2011": "法门阶", "v2013": "法门阶"}, {"english": "Frasian", "v1993": "弗拉斯阶", "v2000": "弗拉阶", "v2003": "弗拉阶", "v2011": "弗拉阶", "v2013": "弗拉阶"}, {"english": "Givetian", "v1993": "吉维阶", "v2000": "吉维特阶", "v2003": "吉维特阶", "v2011": "吉维特阶", "v2013": "吉维阶"}, {"english": "Eifelian", "v1993": "艾费尔阶", "v2000": "艾菲尔阶", "v2003": "艾菲尔阶", "v2011": "艾菲尔阶", "v2013": "艾菲尔阶"}, {"english": "Emsian", "v1993": "埃姆斯阶", "v2000": "埃姆斯阶", "v2003": "埃姆斯阶", "v2011": "埃姆斯阶", "v2013": "埃姆斯阶"}, {"english": "Pragian", "v1993": "布拉格阶", "v2000": "布拉格阶", "v2003": "布拉格阶", "v2011": "布拉格阶", "v2013": "布拉格阶"}, {"english": "Lochkovian", "v1993": "洛赫科夫", "v2000": "洛霍考夫阶", "v2003": "洛赫考夫阶", "v2011": "洛赫科夫", "v2013": "洛赫考夫阶"}, {"english": "Ludfordian", "v2000": "卢德福特阶", "v2003": "卢德福德阶", "v2011": "卢德福德阶", "v2013": "卢德福特阶"}, {"english": "Gorstian", "v2000": "戈斯特阶", "v2003": "高斯特阶", "v2011": "高斯特阶", "v2013": "高斯特阶"}, {"english": "Homerian", "v2000": "候默阶", "v2003": "侯墨阶", "v2011": "侯墨阶", "v2013": "侯墨阶"}, {"english": "Sheinwoodian", "v2000": "申伍德阶", "v2003": "申伍德阶", "v2011": "申伍德阶", "v2013": "申伍德阶"}, {"english": "Telechian", "v2000": "特列奇阶", "v2003": "特列奇阶", "v2011": "特列奇阶", "v2013": "特列奇阶"}, {"english": "Aeron", "v2000": "埃隆阶", "v2003": "埃隆阶", "v2011": "埃隆阶", "v2013": "埃隆阶"}, {"english": "Rhuddanian", "v2000": "鲁丹阶", "v2003": "鲁丹阶", "v2011": "鲁丹阶", "v2013": "鲁丹阶"}, {"english": "Hirnantian", "v2000": "（赫南特阶）", "v2011": "赫南特阶", "v2013": "赫南特阶"}, {"english": "Katian", "v2011": "凯迪阶", "v2013": "凯迪阶"}, {"english": "Sandbian", "v2011": "桑比阶", "v2013": "桑比阶"}, {"english": "Darriwilian", "v2000": "（达瑞威尔阶）", "v2011": "达瑞威尔阶", "v2013": "达瑞威尔阶"}, {"english": "Dapingian", "v2011": "大坪阶", "v2013": "大坪阶"}, {"english": "Floian", "v2011": "弗洛阶", "v2013": "弗洛阶"}, {"english": "Tremadocian", "v1993": "特里马道克阶", "v2000": "特马豆克阶", "v2003": "特马豆克阶", "v2011": "特马豆克阶", "v2013": "特马豆克阶"}, {"english": "Jiangshanian", "v2011": "江山阶", "v2013": "江山阶"}, {"english": "Paibian", "v2000": "（排碧阶）", "v2011": "排碧阶", "v2013": "排碧阶"}, {"english": "Guzhangian", "v2011": "古丈阶", "v2013": "古丈阶"}, {"english": "Drumin", "v2011": "鼓山阶", "v2013": "鼓山阶"}, {"english": "Fortunian", "v2011": "幸运阶", "v2013": "幸运阶"}], "diff_counts": {"v1993": {"diff": 51, "total": 91}, "v2000": {"diff": 38, "total": 91}, "v2003": {"diff": 27, "total": 91}, "v2011": {"diff": 25, "total": 91}}, "diff_rows": 65, "total_rows": 91, "versions": ["v1993", "v2000", "v2003", "v2011", "v2013"], "version_labels": {"v1993": "地质学名词(1993)", "v2000": "金玉玕等(2000)", "v2003": "戎嘉余等(2003)", "v2011": "中国地层表(2011)", "v2013": "国际年代地层表(2013)"}};
+
+// ====== Chinese Version Comparison Functions ======
+(function() {
+  if (!CHINESE_VERSION_DATA) return;
+
+  var data = CHINESE_VERSION_DATA.data;
+  var versionLabels = CHINESE_VERSION_DATA.version_labels;
+  var allVersions = CHINESE_VERSION_DATA.versions;
+
+  var cmpSel = document.getElementById('cn-compare-version');
+  var refInitial = document.getElementById('cn-ref-version').value;
+
+  function initCompareSelect() {
+    allVersions.forEach(function(v) {
+      if (v === refInitial) return;
+      var opt = document.createElement('option');
+      opt.value = v;
+      opt.selected = true;
+      opt.textContent = versionLabels[v];
+      cmpSel.appendChild(opt);
+    });
+  }
+  initCompareSelect();
+
+  var refSel = document.getElementById('cn-ref-version');
+  refSel.addEventListener('change', function() {
+    cmpSel.innerHTML = '';
+    var ref = refSel.value;
+    allVersions.forEach(function(v) {
+      if (v === ref) return;
+      var opt = document.createElement('option');
+      opt.value = v;
+      opt.selected = true;
+      opt.textContent = versionLabels[v];
+      cmpSel.appendChild(opt);
+    });
+    renderChineseVersionCompare();
+  });
+
+  function buildStats() {
+    var container = document.getElementById('cn-version-stats');
+    var diffCounts = CHINESE_VERSION_DATA.diff_counts;
+    container.innerHTML = allVersions.map(function(v) {
+      var d = diffCounts[v] || {diff: 0, total: 0};
+      var isLatest = v === 'v2013';
+      var cls = isLatest ? ' cn-vs-latest' : '';
+      var pct = d.total > 0 ? Math.round(d.diff / d.total * 100) : 0;
+      return '<div class="cn-version-stat' + cls + '">' +
+        '<div class="cn-vs-year">' + versionLabels[v] + '</div>' +
+        '<div class="cn-vs-count">' + d.diff + '<span style="font-size:14px;font-weight:400;color:var(--text-dim);">/' + d.total + '</span></div>' +
+        '<div class="cn-vs-label">' + (isLatest ? '基准版本' : '差异率 ' + pct + '%') + '</div>' +
+        '</div>';
+    }).join('');
+  }
+  buildStats();
+
+  window.renderChineseVersionCompare = function() {
+    var refVersion = document.getElementById('cn-ref-version').value;
+    var compareVersions = [];
+    var opts = document.getElementById('cn-compare-version').selectedOptions;
+    for (var i = 0; i < opts.length; i++) compareVersions.push(opts[i].value);
+    if (compareVersions.length === 0) return;
+
+    var diffOnly = document.getElementById('cn-diff-toggle').classList.contains('active');
+    var allCols = [refVersion].concat(compareVersions);
+
+    var thead = document.getElementById('cn-compare-thead');
+    var th = '<tr><th class="col-english">English Name</th>';
+    allCols.forEach(function(v) {
+      var cls = v === refVersion ? 'col-ref' : '';
+      th += '<th class="' + cls + '">' + versionLabels[v] + '</th>';
+    });
+    th += '<th style="width:60px;">差异</th></tr>';
+    thead.innerHTML = th;
+
+    var tbody = document.getElementById('cn-compare-tbody');
+    var rows = [];
+    var shownCount = 0;
+
+    data.forEach(function(row, idx) {
+      if (!row.english) return;
+      var refVal = row[refVersion] || '';
+      var cells = [];
+      var diffCount = 0;
+
+      allCols.forEach(function(v) {
+        var val = row[v] || '';
+        if (v !== refVersion && val && refVal && val !== refVal) {
+          cells.push('<td class="cell-diff">' + val + '</td>');
+          diffCount++;
+        } else if (v === refVersion) {
+          cells.push('<td class="cell-ref">' + (val || '<span class="cell-missing">—</span>') + '</td>');
+        } else {
+          cells.push('<td class="cell-same">' + (val || '<span class="cell-missing">—</span>') + '</td>');
+        }
+      });
+
+      var badge = diffCount > 0 ? '<span class="cn-diff-badge">' + diffCount + '</span>' : '';
+      var rowCls = diffCount > 0 ? ' row-diff' : '';
+
+      if (diffOnly && diffCount === 0) return;
+      shownCount++;
+      rows.push('<tr class="' + rowCls + '"><td style="font-weight:600;color:var(--text-bright);">' + row.english + '</td>' + cells.join('') + '<td style="text-align:center;">' + badge + '</td></tr>');
+    });
+
+    tbody.innerHTML = rows.join('');
+    document.getElementById('cn-row-count').textContent = '显示 ' + shownCount + ' / ' + data.length + ' 条';
+
+    buildKeyTable(refVersion, compareVersions);
+  };
+
+  function buildKeyTable(refVersion, compareVersions) {
+    var container = document.getElementById('cn-key-table');
+    var allCols = [refVersion].concat(compareVersions);
+    var keyRows = [];
+
+    data.forEach(function(row) {
+      if (!row.english) return;
+      var refVal = row[refVersion] || '';
+      var diffCount = 0;
+      compareVersions.forEach(function(v) {
+        var val = row[v] || '';
+        if (val && refVal && val !== refVal) diffCount++;
+      });
+      if (diffCount >= 2) {
+        var cells = allCols.map(function(v) {
+          var val = row[v] || '';
+          if (v !== refVersion && val && refVal && val !== refVal) {
+            return '<td class="cell-diff">' + val + '</td>';
+          } else if (v === refVersion) {
+            return '<td class="cell-ref">' + (val || '—') + '</td>';
+          }
+          return '<td class="cell-same">' + (val || '—') + '</td>';
+        });
+        keyRows.push({ english: row.english, diffCount: diffCount, cells: cells });
+      }
+    });
+
+    keyRows.sort(function(a, b) { return b.diffCount - a.diffCount; });
+
+    var th = '<tr><th class="col-english">English Name</th>';
+    allCols.forEach(function(v) {
+      th += '<th class="' + (v === refVersion ? 'col-ref' : '') + '">' + versionLabels[v] + '</th>';
+    });
+    th += '</tr>';
+
+    var trs = keyRows.map(function(r) {
+      return '<tr class="row-diff"><td style="font-weight:600;color:var(--text-bright);">' + r.english + '</td>' + r.cells.join('') + '</tr>';
+    });
+
+    container.innerHTML = '<table class="cn-compare-table"><thead>' + th + '</thead><tbody>' + trs.join('') + '</tbody></table>';
+    if (keyRows.length === 0) {
+      container.innerHTML += '<p style="color:var(--text-dim);padding:12px;">暂无显著差异术语。</p>';
+    }
+  }
+
+  window.toggleDiffOnly = function() {
+    var btn = document.getElementById('cn-diff-toggle');
+    btn.classList.toggle('active');
+    btn.textContent = btn.classList.contains('active') ? '🔍 仅显示差异' : '📋 显示全部';
+    renderChineseVersionCompare();
+  };
+
+  renderChineseVersionCompare();
+})();
 
 </script>
 
