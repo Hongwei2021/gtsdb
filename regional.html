@@ -309,7 +309,7 @@ function renderChart(data,isCompact){
   const itemGap=isCompact?1:3;
   const legendH=28;
 
-  // Flatten hierarchy with depth
+  // Flatten hierarchy with depth (store reference to original for children)
   const flat=[];
   function flatten(items,depth){
     items.forEach(it=>{flat.push({...it,depth});if(it.children)flatten(it.children,depth+1);});
@@ -317,92 +317,74 @@ function renderChart(data,isCompact){
   flatten(h,0);
   if(flat.length===0)return '<svg></svg>';
 
-  // Scale: time-proportional, guaranteed enough vertical room per item
-  const pxPerMa=Math.max(2.0, flat.length/tot*(minItemH+itemGap)*1.15);
-  let chartH=Math.max(tot*pxPerMa, 400);
-  let t2y=a=>m.t+(data.maxAge-a)/tot*chartH;
-
   // Sort by depth, then by beg descending (oldest first)
   flat.sort((a,b)=>a.depth-b.depth||b.beg-a.beg);
 
-  // === Lane assignment: overlapping items at same depth go to different horizontal lanes ===
+  // === Lane assignment: overlapping items at same depth → different horizontal columns ===
   const maxDepth=Math.max(...flat.map(f=>f.depth));
   const depthMaxLanes={};
   for(let d=0;d<=maxDepth;d++){
     const row=flat.filter(f=>f.depth===d);
-    const lanes=[]; // each lane stores the end (younger bound) of the last item placed
+    const lanes=[];
     row.forEach(item=>{
       let assigned=-1;
       for(let l=0;l<lanes.length;l++){
-        // No overlap if lane's last end >= item's beg (intervals don't intersect)
-        if(lanes[l]>=item.beg){
-          assigned=l;
-          lanes[l]=item.end;
-          break;
-        }
+        if(lanes[l]>=item.beg){assigned=l;lanes[l]=item.end;break;}
       }
-      if(assigned===-1){
-        assigned=lanes.length;
-        lanes.push(item.end);
-      }
+      if(assigned===-1){assigned=lanes.length;lanes.push(item.end);}
       item._lane=assigned;
     });
     depthMaxLanes[d]=Math.max(lanes.length,1);
   }
 
-  // === Vertical collision avoidance within same lane (for minItemH only) ===
-  // Fixed: now checks within same lane AND includes prev._shift
+  // Scale
+  const pxPerMa=Math.max(2.0, flat.length/tot*(minItemH+itemGap)*1.15);
+  let chartH=Math.max(tot*pxPerMa, 400);
+  let t2y=a=>m.t+(data.maxAge-a)/tot*chartH;
+
+  // Vertical collision avoidance within same lane (minItemH only)
   function resolveShifts(){
     for(let d=0;d<=maxDepth;d++){
       const nLanes=depthMaxLanes[d]||1;
       for(let l=0;l<nLanes;l++){
         const row=flat.filter(f=>f.depth===d&&f._lane===l);
         for(let i=1;i<row.length;i++){
-          const prev=row[i-1];
-          const cur=row[i];
-          const prevY2=Math.max(t2y(prev.end), t2y(prev.beg)+minItemH)+(prev._shift||0);
+          const prev=row[i-1],cur=row[i];
+          const prevY2=Math.max(t2y(prev.end),t2y(prev.beg)+minItemH)+(prev._shift||0);
           const curY1=t2y(cur.beg);
-          if(curY1<prevY2+itemGap){
-            cur._shift=(cur._shift||0)+(prevY2+itemGap-curY1);
-          }
+          if(curY1<prevY2+itemGap){cur._shift=(cur._shift||0)+(prevY2+itemGap-curY1);}
         }
       }
     }
   }
-
   resolveShifts();
-
-  // Apply shifts and find real max Y
   let maxY=m.t;
-  flat.forEach(f=>{
-    const y1=t2y(f.beg)+(f._shift||0);
-    const y2=Math.max(t2y(f.end)+(f._shift||0), y1+minItemH);
-    f._y1=y1;f._y2=y2;
-    if(y2>maxY)maxY=y2;
-  });
-
-  // Expand chart if shifts pushed items beyond original bounds
+  flat.forEach(f=>{const y1=t2y(f.beg)+(f._shift||0);const y2=Math.max(t2y(f.end)+(f._shift||0),y1+minItemH);f._y1=y1;f._y2=y2;if(y2>maxY)maxY=y2;});
   if(maxY>m.t+chartH)chartH=maxY-m.t+20;
   t2y=a=>m.t+(data.maxAge-a)/tot*chartH;
-
-  // Re-resolve with final scale
   flat.forEach(f=>f._shift=0);
   resolveShifts();
   maxY=m.t;
-  flat.forEach(f=>{
-    const y1=t2y(f.beg)+(f._shift||0);
-    const y2=Math.max(t2y(f.end)+(f._shift||0), y1+minItemH);
-    f._y1=y1;f._y2=y2;
-    if(y2>maxY)maxY=y2;
-  });
+  flat.forEach(f=>{const y1=t2y(f.beg)+(f._shift||0);const y2=Math.max(t2y(f.end)+(f._shift||0),y1+minItemH);f._y1=y1;f._y2=y2;if(y2>maxY)maxY=y2;});
   chartH=maxY-m.t+20;
 
   const svgW=w,svgH=m.t+chartH+m.b+legendH;
   t2y=a=>m.t+(data.maxAge-a)/tot*chartH;
 
+  // Pre-compute x positions for all flat items
+  const indent=isCompact?14:16;
+  flat.forEach(f=>{
+    const maxLanes=depthMaxLanes[f.depth]||1;
+    const availW=(w-m.r)-m.l-f.depth*indent;
+    const laneW=availW/maxLanes;
+    f._x=m.l+f.depth*indent+(f._lane||0)*laneW;
+    f._bw=Math.max(laneW-2,28);
+    f._laneW=laneW;
+  });
+
   let s=`<svg viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:var(--font)">`;
 
-  // Grid lines
+  // Grid lines + time axis
   const step=tot>200?50:tot>100?25:tot>50?10:5;
   for(let ma=Math.floor(data.minAge/step)*step;ma<=data.maxAge;ma+=step){
     const y=t2y(ma);
@@ -411,19 +393,39 @@ function renderChart(data,isCompact){
   }
   s+=`<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${m.t+chartH}" stroke="var(--text-dim)" stroke-width="1"/>`;
 
-  // Draw items with lane-based horizontal positioning
-  const indent=isCompact?14:16;
-  function draw(item,depth){
-    const col=ageColor(item.beg,item.end);
-    const th=Math.max(t2y(item.end)-t2y(item.beg), minItemH);
-    const y1=t2y(item.beg)+(item._shift||0);
+  // === Horizontal connector lines for time annotation ===
+  // For items in lane>0 (right column), draw dashed lines from axis to item
+  // Also draw time labels at axis for all item boundaries
+  const drawnLabels=new Set();
+  flat.forEach(f=>{
+    if(f.depth>0)return; // only top-level
+    const y1=f._y1, y2=f._y2, x=f._x;
+    // Dashed connector from axis to item left edge (only if item is offset from axis)
+    if(x>m.l+1){
+      s+=`<line x1="${m.l}" y1="${y1}" x2="${x}" y2="${y1}" stroke="var(--text-dim)" stroke-width="0.4" stroke-dasharray="2,2" opacity="0.45"/>`;
+      s+=`<line x1="${m.l}" y1="${y2}" x2="${x}" y2="${y2}" stroke="var(--text-dim)" stroke-width="0.4" stroke-dasharray="2,2" opacity="0.45"/>`;
+    }
+    // Time labels at axis (avoid duplicates)
+    const k1=f.beg.toFixed(1), k2=f.end.toFixed(1);
+    if(!drawnLabels.has(k1)){
+      drawnLabels.add(k1);
+      s+=`<text x="${m.l-pad-2}" y="${y1+3}" text-anchor="end" font-size="${isCompact?6:7}" fill="var(--accent)" opacity="0.7">${f.beg}</text>`;
+    }
+    if(!drawnLabels.has(k2)){
+      drawnLabels.add(k2);
+      s+=`<text x="${m.l-pad-2}" y="${y2+3}" text-anchor="end" font-size="${isCompact?6:7}" fill="var(--accent)" opacity="0.7">${f.end}</text>`;
+    }
+  });
 
-    const maxLanes=depthMaxLanes[depth]||1;
-    const availW=(w-m.r)-m.l-depth*indent;
-    const laneW=availW/maxLanes;
-    const lane=item._lane||0;
-    const x=m.l+depth*indent+lane*laneW;
-    const bw=Math.max(laneW-2, 28);
+  // === Draw items (using flat items which have _lane, _shift, _x, _bw) ===
+  function draw(item){
+    const depth=item.depth;
+    const col=ageColor(item.beg,item.end);
+    const y1=item._y1;
+    const y2=item._y2;
+    const th=y2-y1;
+    const x=item._x;
+    const bw=item._bw;
     const fs=isCompact?(item.rank==='Epoch'?9:8):(item.rank==='Epoch'?11:10);
     const fsName=bw<60?Math.max(fs-2,7):fs;
 
@@ -433,15 +435,16 @@ function renderChart(data,isCompact){
       s+=`<text x="${x+4}" y="${y1+th/2+1}" font-size="${fsName}" font-weight="${item.rank==='Epoch'?600:400}" fill="${col[2]}" dominant-baseline="middle">${item.name}</text>`;
       if(th>=18&&bw>=70)s+=`<text x="${x+bw-4}" y="${y1+th/2+1}" font-size="${isCompact?7:9}" fill="${col[2]}" opacity="0.65" text-anchor="end" dominant-baseline="middle">${item.beg}-${item.end}</text>`;
     }
-    // Find matching children from flat that belong to this parent
+    // Draw children from flat
     if(item.children){
       item.children.forEach(c=>{
         const match=flat.find(f=>f.name===c.name&&f.beg===c.beg&&f.end===c.end&&f.depth===depth+1);
-        if(match)draw(match,depth+1);
+        if(match)draw(match);
       });
     }
   }
-  h.forEach(it=>draw(it,0));
+  // CRITICAL FIX: use flat items (which have _lane/_shift/_x/_bw) not original hierarchy
+  flat.filter(f=>f.depth===0).forEach(it=>draw(it));
 
   // Legend
   const ly=m.t+chartH+m.b;
