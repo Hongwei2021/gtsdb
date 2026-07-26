@@ -325,21 +325,52 @@ function renderChart(data,isCompact){
   // Sort by depth, then by beg descending (oldest first)
   flat.sort((a,b)=>a.depth-b.depth||b.beg-a.beg);
 
-  // Resolve collisions: items at same depth cannot overlap
+  // === Lane assignment: overlapping items at same depth go to different horizontal lanes ===
   const maxDepth=Math.max(...flat.map(f=>f.depth));
+  const depthMaxLanes={};
   for(let d=0;d<=maxDepth;d++){
     const row=flat.filter(f=>f.depth===d);
-    for(let i=1;i<row.length;i++){
-      const prev=row[i-1];
-      const cur=row[i];
-      const prevY2=Math.max(t2y(prev.end), t2y(prev.beg)+minItemH);
-      const curY1=t2y(cur.beg);
-      if(curY1<prevY2+itemGap){
-        const dy=prevY2+itemGap-curY1;
-        cur._shift=(cur._shift||0)+dy;
+    const lanes=[]; // each lane stores the end (younger bound) of the last item placed
+    row.forEach(item=>{
+      let assigned=-1;
+      for(let l=0;l<lanes.length;l++){
+        // No overlap if lane's last end >= item's beg (intervals don't intersect)
+        if(lanes[l]>=item.beg){
+          assigned=l;
+          lanes[l]=item.end;
+          break;
+        }
+      }
+      if(assigned===-1){
+        assigned=lanes.length;
+        lanes.push(item.end);
+      }
+      item._lane=assigned;
+    });
+    depthMaxLanes[d]=Math.max(lanes.length,1);
+  }
+
+  // === Vertical collision avoidance within same lane (for minItemH only) ===
+  // Fixed: now checks within same lane AND includes prev._shift
+  function resolveShifts(){
+    for(let d=0;d<=maxDepth;d++){
+      const nLanes=depthMaxLanes[d]||1;
+      for(let l=0;l<nLanes;l++){
+        const row=flat.filter(f=>f.depth===d&&f._lane===l);
+        for(let i=1;i<row.length;i++){
+          const prev=row[i-1];
+          const cur=row[i];
+          const prevY2=Math.max(t2y(prev.end), t2y(prev.beg)+minItemH)+(prev._shift||0);
+          const curY1=t2y(cur.beg);
+          if(curY1<prevY2+itemGap){
+            cur._shift=(cur._shift||0)+(prevY2+itemGap-curY1);
+          }
+        }
       }
     }
   }
+
+  resolveShifts();
 
   // Apply shifts and find real max Y
   let maxY=m.t;
@@ -355,20 +386,8 @@ function renderChart(data,isCompact){
   t2y=a=>m.t+(data.maxAge-a)/tot*chartH;
 
   // Re-resolve with final scale
-  flat.sort((a,b)=>a.depth-b.depth||b.beg-a.beg);
-  for(let d=0;d<=maxDepth;d++){
-    const row=flat.filter(f=>f.depth===d);
-    for(let i=1;i<row.length;i++){
-      const prev=row[i-1];
-      const cur=row[i];
-      const prevY2=Math.max(t2y(prev.end), t2y(prev.beg)+minItemH);
-      const curY1=t2y(cur.beg);
-      if(curY1<prevY2+itemGap){
-        const dy=prevY2+itemGap-curY1;
-        cur._shift=(cur._shift||0)+dy;
-      }
-    }
-  }
+  flat.forEach(f=>f._shift=0);
+  resolveShifts();
   maxY=m.t;
   flat.forEach(f=>{
     const y1=t2y(f.beg)+(f._shift||0);
@@ -392,22 +411,27 @@ function renderChart(data,isCompact){
   }
   s+=`<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${m.t+chartH}" stroke="var(--text-dim)" stroke-width="1"/>`;
 
-  // Draw collision-resolved items
-  const colMap={};
+  // Draw items with lane-based horizontal positioning
+  const indent=isCompact?14:16;
   function draw(item,depth){
-    const key=item.name+'_'+depth;
     const col=ageColor(item.beg,item.end);
     const th=Math.max(t2y(item.end)-t2y(item.beg), minItemH);
     const y1=t2y(item.beg)+(item._shift||0);
-    const x=m.l+depth*(isCompact?14:16);
-    const bw=(w-m.r)-depth*(isCompact?14:16);
+
+    const maxLanes=depthMaxLanes[depth]||1;
+    const availW=(w-m.r)-m.l-depth*indent;
+    const laneW=availW/maxLanes;
+    const lane=item._lane||0;
+    const x=m.l+depth*indent+lane*laneW;
+    const bw=Math.max(laneW-2, 28);
     const fs=isCompact?(item.rank==='Epoch'?9:8):(item.rank==='Epoch'?11:10);
+    const fsName=bw<60?Math.max(fs-2,7):fs;
 
     s+=`<rect x="${x}" y="${y1}" width="${bw}" height="${th}" rx="3" fill="${col[0]}" stroke="${col[1]}" stroke-width="0.8" opacity="${item.rank==='Epoch'?'1':'0.85'}"/>`;
     if(item.rank==='Epoch')s+=`<rect x="${x}" y="${y1}" width="3" height="${th}" fill="${col[1]}" rx="1"/>`;
     if(th>=12){
-      s+=`<text x="${x+5}" y="${y1+th/2+1}" font-size="${fs}" font-weight="${item.rank==='Epoch'?600:400}" fill="${col[2]}" dominant-baseline="middle">${item.name}</text>`;
-      if(th>=18)s+=`<text x="${x+bw-4}" y="${y1+th/2+1}" font-size="${isCompact?7:9}" fill="${col[2]}" opacity="0.65" text-anchor="end" dominant-baseline="middle">${item.beg}-${item.end}</text>`;
+      s+=`<text x="${x+4}" y="${y1+th/2+1}" font-size="${fsName}" font-weight="${item.rank==='Epoch'?600:400}" fill="${col[2]}" dominant-baseline="middle">${item.name}</text>`;
+      if(th>=18&&bw>=70)s+=`<text x="${x+bw-4}" y="${y1+th/2+1}" font-size="${isCompact?7:9}" fill="${col[2]}" opacity="0.65" text-anchor="end" dominant-baseline="middle">${item.beg}-${item.end}</text>`;
     }
     // Find matching children from flat that belong to this parent
     if(item.children){
