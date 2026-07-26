@@ -30,11 +30,16 @@ a:hover { text-decoration: underline; }
 .nav { display: flex; gap: 8px; margin-left: 32px; }
 .nav a { color: var(--text-dim); padding: 6px 14px; border-radius: 6px; font-size: 14px; transition: all 0.2s; }
 .nav a:hover, .nav a.active { color: #fff; background: var(--bg3); text-decoration: none; }
-.hamburger { display: none; background: none; border: 1px solid var(--border); color: var(--text); font-size: 20px; padding: 4px 8px; border-radius: 6px; cursor: pointer; margin-left: auto; }
-.mobile-nav { display: none; flex-direction: column; padding: 12px; background: var(--bg2); border-bottom: 1px solid var(--border); }
-.mobile-nav.open { display: flex; }
-.mobile-nav a { color: var(--text-dim); padding: 10px 14px; border-radius: 6px; font-size: 15px; }
-.mobile-nav a:hover, .mobile-nav a.active { color: #fff; background: var(--bg3); text-decoration: none; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; z-index: 101; position: relative; margin-left: auto; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.25s; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); background: var(--accent); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); background: var(--accent); }
+.mobile-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10,14,20,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); z-index: 99; overflow-y: auto; }
+.mobile-links { list-style: none; padding: 72px 0 24px; margin: 0; }
+.mobile-links li { margin: 0; }
+.mobile-links li a { display: block; padding: 16px 32px; font-size: 18px; font-weight: 600; color: var(--text); border-bottom: 1px solid rgba(255,255,255,0.06); text-decoration: none; }
+.mobile-links li a:hover { background: rgba(68,147,248,0.12); color: var(--accent); }
 
 /* Main */
 .main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; width: 100%; flex: 1; }
@@ -97,7 +102,7 @@ a:hover { text-decoration: underline; }
 /* Responsive */
 @media (max-width: 768px) {
   .nav { display: none; }
-  .hamburger { display: block; }
+  .hamburger { display: flex; }
   .page-title { font-size: 22px; }
   .main { padding: 20px 16px; }
 }
@@ -116,22 +121,17 @@ footer hr { margin: 18px auto 14px; border: none; border-top: 1px solid var(--bo
   <div class="header-left">
     <a href="index.html" class="logo">GTSKB</a>
     <nav class="nav">
-      <a href="index.html">Knowledge Base</a>
-      <a href="gts_describe.html">GTS Describe</a>
+      <a href="index.html">Home</a>
+      <a href="gts_describe.html">Describe</a>
       <a href="query.html" class="active">Query</a>
       <a href="regional.html">Regional</a>
       <a href="references.html">References</a>
     </nav>
   </div>
-  <button class="hamburger" onclick="toggleMobileNav()">&#9776;</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </div>
-<nav class="mobile-nav" id="mobileNav">
-  <a href="index.html">Knowledge Base</a>
-  <a href="gts_describe.html">GTS Describe</a>
-  <a href="query.html" class="active">Query</a>
-  <a href="regional.html">Regional</a>
-  <a href="references.html">References</a>
-</nav>
 
 <!-- Main -->
 <div class="main">
@@ -525,9 +525,37 @@ function slugify(str) {
 }
 
 // ============ Mobile Nav ============
-function toggleMobileNav() {
-  const nav = document.getElementById('mobileNav');
-  if (nav) nav.classList.toggle('open');
+function toggleMenu() {
+  var btn = document.getElementById('hamburger');
+  if (!btn) return;
+  var isOpen = btn.classList.contains('open');
+  if (isOpen) {
+    btn.classList.remove('open');
+    var overlay = document.getElementById('mobileOverlay');
+    if (overlay) overlay.remove();
+    document.body.style.overflow = '';
+  } else {
+    btn.classList.add('open');
+    var overlay = document.createElement('div');
+    overlay.id = 'mobileOverlay';
+    overlay.className = 'mobile-overlay';
+    var pages = [
+      ['index.html', '\u{1F3E0} Home'],
+      ['gts_describe.html', '\u{1F4D6} Describe'],
+      ['query.html', '\u{1F50D} Query'],
+      ['regional.html', '\u{1F5FA}\uFE0F Regional'],
+      ['references.html', '\u{1F4DA} References']
+    ];
+    var current = window.location.pathname.split('/').pop() || 'index.html';
+    var html = pages.map(function(p) {
+      var active = p[0] === current ? ' style="color:var(--accent)"' : '';
+      return '<li><a href="' + p[0] + '"' + active + '>' + p[1] + '</a></li>';
+    }).join('');
+    overlay.innerHTML = '<ul class="mobile-links">' + html + '</ul>';
+    overlay.onclick = function(e) { if (e.target === overlay) toggleMenu(); };
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+  }
 }
 
 // ============ Init: handle both cases ============

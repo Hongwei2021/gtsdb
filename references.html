@@ -179,8 +179,19 @@ window.toggleMenu = function() {
     var overlay = document.createElement('div');
     overlay.id = 'mobileOverlay';
     overlay.className = 'mobile-overlay';
-    var navUl = document.querySelector('nav .links');
-    if (navUl) overlay.innerHTML = '<ul class="mobile-links">' + navUl.innerHTML + '</ul>';
+    var pages = [
+      ['index.html', '\u{1F3E0} Home'],
+      ['gts_describe.html', '\u{1F4D6} Describe'],
+      ['query.html', '\u{1F50D} Query'],
+      ['regional.html', '\u{1F5FA}\uFE0F Regional'],
+      ['references.html', '\u{1F4DA} References']
+    ];
+    var current = window.location.pathname.split('/').pop() || 'index.html';
+    var html = pages.map(function(p) {
+      var active = p[0] === current ? ' style="color:var(--accent)"' : '';
+      return '<li><a href="' + p[0] + '"' + active + '>' + p[1] + '</a></li>';
+    }).join('');
+    overlay.innerHTML = '<ul class="mobile-links">' + html + '</ul>';
     overlay.onclick = function(e) {
       if (e.target === overlay) toggleMenu();
     };

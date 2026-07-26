@@ -228,10 +228,19 @@ window.toggleMenu = function() {
     var overlay = document.createElement('div');
     overlay.id = 'mobileOverlay';
     overlay.className = 'mobile-overlay';
-    var headerNav = document.querySelector('.header nav');
-    if (headerNav) overlay.innerHTML = '<div class="mobile-links" style="display:flex;flex-direction:column">' + Array.from(headerNav.querySelectorAll('a')).map(function(a) {
-      return '<a href="' + a.getAttribute('href') + '" style="display:block;padding:16px 32px;font-size:18px;font-weight:600;color:var(--text-bright);border-bottom:1px solid rgba(255,255,255,0.06);text-decoration:none">' + a.textContent + '</a>';
-    }).join('') + '</div>';
+    var pages = [
+      ['index.html', '\u{1F3E0} Home'],
+      ['gts_describe.html', '\u{1F4D6} Describe'],
+      ['query.html', '\u{1F50D} Query'],
+      ['regional.html', '\u{1F5FA}\uFE0F Regional'],
+      ['references.html', '\u{1F4DA} References']
+    ];
+    var current = window.location.pathname.split('/').pop() || 'index.html';
+    var html = pages.map(function(p) {
+      var active = p[0] === current ? ' style="color:var(--accent)"' : '';
+      return '<a href="' + p[0] + '"' + active + ' style="display:block;padding:16px 32px;font-size:18px;font-weight:600;color:var(--text-bright);border-bottom:1px solid rgba(255,255,255,0.06);text-decoration:none">' + p[1] + '</a>';
+    }).join('');
+    overlay.innerHTML = '<div class="mobile-links" style="display:flex;flex-direction:column;padding-top:72px">' + html + '</div>';
     overlay.onclick = function(e) {
       if (e.target === overlay) toggleMenu();
     };
