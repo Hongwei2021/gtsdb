@@ -3,6 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<!-- SEO Meta Tags -->
+<meta name="description" content="Regional chronostratigraphic correlation charts for 17 regions worldwide in GTSKB. Compare regional stratigraphic schemes with the international standard.">
+<meta name="keywords" content="regional chronostratigraphy, stratigraphic correlation, regional geology, GTS, ICS, Tethyan, Baltica, Gondwana">
+<meta name="author" content="Hongwei Wang">
+<meta name="robots" content="index, follow">
+<!-- Open Graph -->
+<meta property="og:title" content="Regional Chronostratigraphy — GTSKB">
+<meta property="og:description" content="Regional chronostratigraphic correlation charts for 17 regions worldwide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hongwei2021.github.io/gtsdb/regional.html">
+<meta property="og:image" content="https://hongwei2021.github.io/gtsdb/assets/favicon-512.png">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Regional Chronostratigraphy — GTSKB">
+<meta name="twitter:description" content="Regional chronostratigraphic correlation charts for 17 regions worldwide.">
 <title>Regional Chronostratigraphy — GTSKB</title>
 <style>
 :root {
@@ -190,10 +211,11 @@ const i18n = {
     ma:'百万年', entries:'条目'
   }
 };
-let curLang = 'en';
+let curLang = localStorage.getItem('gtskg_lang') || 'en';
 function t(k){ return (i18n[curLang]||i18n.en)[k]||k; }
 function switchLang(l){
   curLang=l;
+  localStorage.setItem('gtskg_lang', l);
   document.querySelectorAll('.lang-btn').forEach(b=>{
     b.classList.toggle('active', b.textContent.trim()===(l==='en'?'EN':'中文'));
   });
@@ -477,6 +499,7 @@ function renderCompare(){
 
 renderMap();
 document.getElementById('rcount').textContent=REGIONAL_DATA.length+' regions';
+if(curLang==='zh'){switchLang('zh');}
 
 function toggleMenu() {
   var btn = document.getElementById('hamburger');

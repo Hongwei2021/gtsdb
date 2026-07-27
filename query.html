@@ -3,6 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<!-- SEO Meta Tags -->
+<meta name="description" content="Query boundary ages across 105 versions of the Geologic Time Scale in GTSKB. Compare age assignments between versions and view temporal relationships.">
+<meta name="keywords" content="Geologic Time Scale, GTS, boundary age query, chronostratigraphy, age comparison, ICS">
+<meta name="author" content="Hongwei Wang">
+<meta name="robots" content="index, follow">
+<!-- Open Graph -->
+<meta property="og:title" content="GTSKB — Boundary Age Query">
+<meta property="og:description" content="Query boundary ages across 105 versions of the Geologic Time Scale.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hongwei2021.github.io/gtsdb/query.html">
+<meta property="og:image" content="https://hongwei2021.github.io/gtsdb/assets/favicon-512.png">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GTSKB — Boundary Age Query">
+<meta name="twitter:description" content="Query boundary ages across 105 versions of the Geologic Time Scale.">
 <title>GTSKB - Boundary Age Query</title>
 <style>
 :root {
@@ -30,7 +51,7 @@ a:hover { text-decoration: underline; }
 .nav { display: flex; gap: 8px; margin-left: 32px; }
 .nav a { color: var(--text-dim); padding: 6px 14px; border-radius: 6px; font-size: 14px; transition: all 0.2s; }
 .nav a:hover, .nav a.active { color: #fff; background: var(--bg3); text-decoration: none; }
-.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; z-index: 101; position: relative; margin-left: auto; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; z-index: 101; position: relative; margin-left: 8px; }
 .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.25s; }
 .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); background: var(--accent); }
 .hamburger.open span:nth-child(2) { opacity: 0; }
@@ -40,6 +61,10 @@ a:hover { text-decoration: underline; }
 .mobile-links li { margin: 0; }
 .mobile-links li a { display: block; padding: 16px 32px; font-size: 18px; font-weight: 600; color: var(--text); border-bottom: 1px solid rgba(255,255,255,0.06); text-decoration: none; }
 .mobile-links li a:hover { background: rgba(68,147,248,0.12); color: var(--accent); }
+
+/* Language button */
+.lang-btn { background: var(--bg3); border: 1px solid var(--border); color: var(--text-dim); padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.2s; margin-left: auto; }
+.lang-btn:hover { color: #fff; border-color: var(--accent); }
 
 /* Main */
 .main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; width: 100%; flex: 1; }
@@ -128,6 +153,7 @@ footer hr { margin: 18px auto 14px; border: none; border-top: 1px solid var(--bo
       <a href="references.html">References</a>
     </nav>
   </div>
+  <button class="lang-btn" id="lang-btn" onclick="toggleLang()" title="切换中文">中</button>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -560,6 +586,74 @@ function toggleMenu() {
     document.body.style.overflow = 'hidden';
   }
 }
+
+// ============ i18n (Language Toggle) ============
+var I18N_DICT = {
+  en: {
+    "page_title": "Boundary Age Query",
+    "page_desc": "Query and compare boundary ages across different GTS/ICS versions. Select boundaries and versions to visualize changes in a line chart.",
+    "search_title": "\uD83D\uDD0D Select Boundaries",
+    "search_placeholder": "Search boundaries (e.g., Cretaceous, Paleogene, Permian...)",
+    "version_title": "\uD83D\uDCC5 Select Versions",
+    "select_all": "Select All",
+    "clear": "Clear",
+    "query_btn": "\uD83D\uDCCA Run Query",
+    "chart_title": "\uD83D\uDCC8 Age Comparison Chart",
+    "no_data": "Select boundaries and versions, then click \"Run Query\" to see the chart."
+  },
+  zh: {
+    "page_title": "\u8FB9\u754C\u5E74\u9F84\u67E5\u8BE2",
+    "page_desc": "\u67E5\u8BE2\u548C\u6BD4\u8F83\u4E0D\u540CGTS/ICS\u7248\u672C\u7684\u8FB9\u754C\u5E74\u9F84\u3002\u9009\u62E9\u8FB9\u754C\u548C\u7248\u672C\u6765\u53EF\u89C6\u5316\u53D8\u5316\u8D8B\u52BF\u3002",
+    "search_title": "\uD83D\uDD0D \u9009\u62E9\u8FB9\u754C",
+    "search_placeholder": "\u641C\u7D22\u8FB9\u754C\uFF08\u5982\uFF1ACretaceous, Paleogene, Permian...\uFF09",
+    "version_title": "\uD83D\uDCC5 \u9009\u62E9\u7248\u672C",
+    "select_all": "\u5168\u9009",
+    "clear": "\u6E05\u9664",
+    "query_btn": "\uD83D\uDCCA \u6267\u884C\u67E5\u8BE2",
+    "chart_title": "\uD83D\uDCC8 \u5E74\u9F84\u5BF9\u6BD4\u56FE",
+    "no_data": "\u9009\u62E9\u8FB9\u754C\u548C\u7248\u672C\uFF0C\u7136\u540E\u70B9\u51FB\"\u6267\u884C\u67E5\u8BE2\"\u67E5\u770B\u56FE\u8868\u3002"
+  }
+};
+
+window.currentLang = 'en';
+
+window.toggleLang = function() {
+  var btn = document.getElementById('lang-btn');
+  if (window.currentLang === 'en') {
+    window.currentLang = 'zh';
+    btn.textContent = 'EN';
+    btn.title = 'Switch to English';
+    applyLang('zh');
+    localStorage.setItem('gtskg_lang', 'zh');
+  } else {
+    window.currentLang = 'en';
+    btn.textContent = '\u4E2D';
+    btn.title = '\u5207\u6362\u4E2D\u6587';
+    applyLang('en');
+    localStorage.setItem('gtskg_lang', 'en');
+  }
+};
+
+function applyLang(lang) {
+  var dict = I18N_DICT[lang];
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (dict[key]) { el.innerHTML = dict[key]; }
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n-placeholder');
+    if (dict[key]) { el.placeholder = dict[key]; }
+  });
+}
+
+// Restore saved language
+(function() {
+  var saved = localStorage.getItem('gtskg_lang');
+  if (saved === 'zh') {
+    window.currentLang = 'en';
+    toggleLang();
+  }
+})();
 
 // ============ Init: handle both cases ============
 if (document.readyState === 'loading') {
