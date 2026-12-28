@@ -7379,7 +7379,7 @@ window.__GTSKG_DATA__ = {
       "Elias1945A": 470.0,
       "Elias1945B": 460.0,
       "USGS1980(GTS1989)": 500.0,
-      "NE1987(GTS1989)": 0.0,
+      "NE1987(GTS1989)": null,
       "GTS1989": 510.0,
       "CGR(GSL2)1985(GTS1989)": 513.0,
       "CGR(GSL3)1985(GTS1989)": 510.0,
@@ -16548,7 +16548,7 @@ window.__GTSKG_DATA__ = {
       "ICS202606": 497.0
     },
     "Paibian||end": {
-      "ICS2004": 0.0,
+      "ICS2004": null,
       "GTS2020": 494.2,
       "GTS2016": 494.0,
       "GTS2012": 494.0,
@@ -20857,8 +20857,8 @@ window.__GTSKG_DATA__ = {
     },
     "Cainozoic||start": {
       "1893(Holmes1947)": 2.9,
-      "Goodchild1897(Holmes1947)": 0.0,
-      "Sollas1900(Holmes1947)": 0.0
+      "Goodchild1897(Holmes1947)": null,
+      "Sollas1900(Holmes1947)": null
     },
     "Cainozoic||end": {
       "1893(Holmes1947)": 7.24,
